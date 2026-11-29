@@ -1091,8 +1091,9 @@
     "dot": "\ud83d\udfe2",
     "book": "fanduel",
     "base_text": "**Trae Young \u2014 1Q Under 4.5 PTS** `(-114)`\n\ud83c\udfaf **L10 Hit Rate: 9/10 (90%)** `(1.5u)`  \u2022  \ud83d\udcca 1Q Avg: **3.0**\n\ud83d\udfe2 vs ORL Def: **#9** *(G: #4)*  \u2022  \ud83c\udfc0 ORL@WAS *(4:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1576342070958886935"
+    "status": "GRADED",
+    "message_id": "1576342070958886935",
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-11-28_Orlando Magic_vs_Washington Wizards_alex sarr_Q1_REB",
@@ -1109,8 +1110,9 @@
     "dot": "\ud83d\udfe2",
     "book": "hardrockbet",
     "base_text": "**Alex Sarr \u2014 1Q Under 1.5 REB** `(+120 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)** `(1.1u)`  \u2022  \ud83d\udcca 1Q Avg: **2.0**\n\ud83d\udfe2 vs ORL Def: **#3** *(C: #11)*  \u2022  \ud83c\udfc0 ORL@WAS *(4:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1576342072439480502"
+    "status": "GRADED",
+    "message_id": "1576342072439480502",
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-11-28_Orlando Magic_vs_Washington Wizards_franz wagner_Q1_AST",
@@ -1127,8 +1129,9 @@
     "dot": "\ud83d\udfe2",
     "book": "hardrockbet",
     "base_text": "**Franz Wagner \u2014 1Q Over 1.5 AST** `(-160 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)** `(0.5u)`  \u2022  \ud83d\udcca 1Q Avg: **2.3**\n\ud83d\udfe2 vs WAS Def: **#30** *(F: #18)*  \u2022  \ud83c\udfc0 ORL@WAS *(4:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1576357199930859572"
+    "status": "GRADED",
+    "message_id": "1576357199930859572",
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-11-28_Brooklyn Nets_vs_Charlotte Hornets_FG_TOTAL",
@@ -1140,8 +1143,9 @@
     "juice": -110,
     "units": 0.6,
     "base_text": "**BKN @ CHA \u2014 Over 212.5** `(-110)`\n\ud83d\udd25 **+5.9% EV** `(0.6u)`  \u2022  \ud83d\udcca Proj: **218.3** *(Mkt: 212.4)*\n\ud83d\udee1\ufe0f Def: BKN #25 vs CHA #13  \u2022  \ud83d\udd52 5:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1576357201730347019"
+    "status": "GRADED",
+    "message_id": "1576357201730347019",
+    "result": "WIN"
   },
   {
     "bet_key": "2026-11-28_Brooklyn Nets_vs_Charlotte Hornets_moussa diabate_PRA",
@@ -1159,5 +1163,43 @@
     "base_text": "**Moussa Diabate \u2014 Over 21.5 PRA** `(-111)`\n\ud83d\udd25 **+8.5% EV** `(0.9u)`  \u2022  \ud83d\udcca Szn: **22.8** *(L10: 23.9 | Proj: 25.9)*\n\ud83d\udfe2 vs BKN Def: **#25** *(F: #26)*  \u2022  \ud83c\udfc0 BKN@CHA *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "status": "PENDING",
     "message_id": "1576357202648760441"
+  },
+  {
+    "bet_key": "2026-11-28_Philadelphia 76ers_vs_Houston Rockets_fred vanvleet_Q1_PTS",
+    "away": "Philadelphia 76ers",
+    "home": "Houston Rockets",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Fred VanVleet",
+    "player_team": "Houston Rockets",
+    "stat": "PTS",
+    "line": 3.5,
+    "pick_dir": "Under",
+    "juice": -160,
+    "units": 0.6,
+    "dot": "\ud83d\udfe1",
+    "book": "fanduel",
+    "base_text": "**Fred VanVleet \u2014 1Q Under 3.5 PTS** `(-160)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)** `(0.6u)`  \u2022  \ud83d\udcca 1Q Avg: **2.9**\n\ud83d\udfe1 vs PHI Def: **#16** *(G: #7)*  \u2022  \ud83c\udfc0 PHI@HOU *(7:40pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1576393388561928293",
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-11-28_Philadelphia 76ers_vs_Houston Rockets_kevin durant_Q1_REB",
+    "away": "Philadelphia 76ers",
+    "home": "Houston Rockets",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Kevin Durant",
+    "player_team": "Houston Rockets",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Under",
+    "juice": -110,
+    "units": 1.4,
+    "dot": "\ud83d\udfe2",
+    "book": "hardrockbet",
+    "base_text": "**Kevin Durant \u2014 1Q Under 1.5 REB** `(-110 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)** `(1.4u)`  \u2022  \ud83d\udcca 1Q Avg: **1.5**\n\ud83d\udfe2 vs PHI Def: **#14** *(F: #6)*  \u2022  \ud83c\udfc0 PHI@HOU *(7:40pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1576393389564370978",
+    "result": "WIN"
   }
 ]

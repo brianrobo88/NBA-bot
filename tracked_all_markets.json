@@ -3056,7 +3056,8 @@
     "juice": -105,
     "units": 0.6,
     "base_text": "**MIN @ LAC \u2014 Under 220.5** `(-105)`\n\ud83d\udd25 **+6.2% EV** `(0.6u)`  \u2022  \ud83d\udcca Proj: **215.3** *(Mkt: 220.3)*\n\ud83d\udee1\ufe0f Def: MIN #2 vs LAC #22  \u2022  \ud83d\udd52 9:40pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1577878552974725202"
+    "status": "GRADED",
+    "message_id": "1577878552974725202",
+    "result": "LOSS"
   }
 ]

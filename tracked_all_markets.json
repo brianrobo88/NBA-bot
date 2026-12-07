@@ -3455,8 +3455,9 @@
     "dot": "\ud83d\udfe1",
     "book": "fanduel",
     "base_text": "**Kyle Kuzma \u2014 1Q Over 2.5 PTS** `(-152)`\n\ud83c\udfaf **L10 Hit Rate: 9/10 (90%)**  \u2022  \ud83d\udcca 1Q Avg: **5.3**\n\ud83d\udfe1 vs UTA Def: **#18** *(F: #15)*  \u2022  \ud83c\udfc0 MIL@UTA *(4:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1579241104283537524"
+    "status": "GRADED",
+    "message_id": "1579241104283537524",
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-12-06_Washington Wizards_vs_New York Knicks_trae young_Q1_PTS",
@@ -3473,8 +3474,9 @@
     "dot": "\ud83d\udfe2",
     "book": "fanduel",
     "base_text": "**Trae Young \u2014 1Q Under 3.5 PTS** `(-110)`\n\ud83c\udfaf **L10 Hit Rate: 9/10 (90%)**  \u2022  \ud83d\udcca 1Q Avg: **2.3**\n\ud83d\udfe2 vs NYK Def: **#3** *(G: #14)*  \u2022  \ud83c\udfc0 WAS@NYK *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1579256225604960357"
+    "status": "GRADED",
+    "message_id": "1579256225604960357",
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-06_Washington Wizards_vs_New York Knicks_aj dybantsa_Q1_PTS",
@@ -3491,8 +3493,9 @@
     "dot": "\ud83d\udfe2",
     "book": "fanduel",
     "base_text": "**AJ Dybantsa \u2014 1Q Under 4.5 PTS** `(-140)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **3.8**\n\ud83d\udfe2 vs NYK Def: **#3** *(F: #16)*  \u2022  \ud83c\udfc0 WAS@NYK *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1579256228977315954"
+    "status": "GRADED",
+    "message_id": "1579256228977315954",
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-12-06_Washington Wizards_vs_New York Knicks_jalen brunson_Q1_AST",
@@ -3509,8 +3512,9 @@
     "dot": "\ud83d\udfe2",
     "book": "hardrockbet",
     "base_text": "**Jalen Brunson \u2014 1Q Over 1.5 AST** `(-160 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)**  \u2022  \ud83d\udcca 1Q Avg: **2.2**\n\ud83d\udfe2 vs WAS Def: **#30** *(G: #30)*  \u2022  \ud83c\udfc0 WAS@NYK *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1579256231078400064"
+    "status": "GRADED",
+    "message_id": "1579256231078400064",
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-12-06_Washington Wizards_vs_New York Knicks_alex sarr_Q1_REB",
@@ -3527,8 +3531,9 @@
     "dot": "\ud83d\udfe2",
     "book": "hardrockbet",
     "base_text": "**Alex Sarr \u2014 1Q Under 1.5 REB** `(-120 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **1.3**\n\ud83d\udfe2 vs NYK Def: **#5** *(C: #10)*  \u2022  \ud83c\udfc0 WAS@NYK *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1579256232492138709"
+    "status": "GRADED",
+    "message_id": "1579256232492138709",
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-06_Washington Wizards_vs_New York Knicks_anthony davis_Q1_REB",
@@ -3545,7 +3550,122 @@
     "dot": "\ud83d\udfe1",
     "book": "hardrockbet",
     "base_text": "**Anthony Davis \u2014 1Q Over 2.5 REB** `(-130 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **3.8**\n\ud83d\udfe1 vs NYK Def: **#5** *(F: #18)*  \u2022  \ud83c\udfc0 WAS@NYK *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
-    "message_id": "1579256233536393277"
+    "status": "GRADED",
+    "message_id": "1579256233536393277",
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-06_Los Angeles Clippers_vs_Minnesota Timberwolves_rui hachimura_Q1_REB",
+    "away": "Los Angeles Clippers",
+    "home": "Minnesota Timberwolves",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Rui Hachimura",
+    "player_team": "Los Angeles Clippers",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": -105,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Rui Hachimura \u2014 1Q Over 1.5 REB** `(-105 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **2.4**\n\ud83d\udfe1 vs MIN Def: **#6** *(F: #22)*  \u2022  \ud83c\udfc0 LAC@MIN *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1579270451136438383",
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-06_Los Angeles Clippers_vs_Minnesota Timberwolves_brook lopez_Q1_REB",
+    "away": "Los Angeles Clippers",
+    "home": "Minnesota Timberwolves",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Brook Lopez",
+    "player_team": "Los Angeles Clippers",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": -105,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Brook Lopez \u2014 1Q Over 1.5 REB** `(-105 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 10/10 (100%)**  \u2022  \ud83d\udcca 1Q Avg: **2.5**\n\ud83d\udfe1 vs MIN Def: **#6** *(C: #23)*  \u2022  \ud83c\udfc0 LAC@MIN *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1579270452138877134",
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-06_Los Angeles Lakers_vs_Oklahoma City Thunder_shai gilgeous-alexander_Q1_PTS",
+    "away": "Los Angeles Lakers",
+    "home": "Oklahoma City Thunder",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Shai Gilgeous-Alexander",
+    "player_team": "Oklahoma City Thunder",
+    "stat": "PTS",
+    "line": 9.5,
+    "pick_dir": "Over",
+    "juice": -120,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "fanduel",
+    "base_text": "**Shai Gilgeous-Alexander \u2014 1Q Over 9.5 PTS** `(-120)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **8.7**\n\ud83d\udfe1 vs LAL Def: **#10** *(G: #20)*  \u2022  \ud83c\udfc0 LAL@OKC *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1579270454185562174",
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-06_Sacramento Kings_vs_Denver Nuggets_christian braun_Q1_PTS",
+    "away": "Sacramento Kings",
+    "home": "Denver Nuggets",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Christian Braun",
+    "player_team": "Denver Nuggets",
+    "stat": "PTS",
+    "line": 2.5,
+    "pick_dir": "Over",
+    "juice": -140,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "hardrockbet",
+    "base_text": "**Christian Braun \u2014 1Q Over 2.5 PTS** `(-140 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)**  \u2022  \ud83d\udcca 1Q Avg: **4.2**\n\ud83d\udfe2 vs SAC Def: **#26** *(G: #26)*  \u2022  \ud83c\udfc0 SAC@DEN *(8:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1579300728168513689",
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-06_Sacramento Kings_vs_Denver Nuggets_cameron johnson_Q1_PTS",
+    "away": "Sacramento Kings",
+    "home": "Denver Nuggets",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Cameron Johnson",
+    "player_team": "Denver Nuggets",
+    "stat": "PTS",
+    "line": 2.5,
+    "pick_dir": "Over",
+    "juice": -154,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "**Cameron Johnson \u2014 1Q Over 2.5 PTS** `(-154)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **3.8**\n\ud83d\udfe2 vs SAC Def: **#26** *(F: #17)*  \u2022  \ud83c\udfc0 SAC@DEN *(8:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1579300729238069409",
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-06_Sacramento Kings_vs_Denver Nuggets_domantas sabonis_Q1_PTS",
+    "away": "Sacramento Kings",
+    "home": "Denver Nuggets",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Domantas Sabonis",
+    "player_team": "Sacramento Kings",
+    "stat": "PTS",
+    "line": 3.5,
+    "pick_dir": "Over",
+    "juice": -136,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "**Domantas Sabonis \u2014 1Q Over 3.5 PTS** `(-136)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **5.1**\n\ud83d\udfe2 vs DEN Def: **#23** *(F: #30)*  \u2022  \ud83c\udfc0 SAC@DEN *(8:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1579300730697809920",
+    "result": "LOSS"
   }
 ]

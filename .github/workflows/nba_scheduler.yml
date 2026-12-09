@@ -46,7 +46,9 @@ jobs:
 
       - name: Run NBA Bot
         env:
+          PYTHONUNBUFFERED: "1"
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_2: ${{ secrets.DISCORD_WEBHOOK_URL_2 }}
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: |
           if [ "${{ github.event.schedule }}" = "23 7 * * *" ] || [ "${{ github.event.schedule }}" = "13 12 * * *" ] || [ "${{ github.event.inputs.mode }}" = "grade_only" ]; then

@@ -10,9 +10,16 @@ from datetime import datetime, timedelta, timezone
 import pytz
 
 # ==========================================
-# 1. CREDENTIALS & V16.3 CONFIGURATION
+# 1. CREDENTIALS & V16.4 CONFIGURATION
 # ==========================================
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+DISCORD_WEBHOOK_URL_2 = os.getenv("DISCORD_WEBHOOK_URL_2", "").strip()
+
+DISCORD_WEBHOOKS = {}
+if DISCORD_WEBHOOK_URL:
+    DISCORD_WEBHOOKS["primary"] = DISCORD_WEBHOOK_URL
+if DISCORD_WEBHOOK_URL_2:
+    DISCORD_WEBHOOKS["secondary"] = DISCORD_WEBHOOK_URL_2
 
 NEW_PAID_ODDS_KEY = "b7d67c68e4dd79b7bc22fb02f8d82e73"
 _env_odds_key = os.getenv("THE_ODDS_API_KEY", "").strip()
@@ -22,7 +29,7 @@ THE_ODDS_API_KEY = (
     else _env_odds_key
 )
 
-# Market Toggles (V16.3: Uncapped Early-Game Focus — Flip Full-Game Toggles to True to Re-Enable)
+# Market Toggles (V16.4: Uncapped Early-Game Focus — Flip Full-Game Toggles to True to Re-Enable)
 SCAN_FULL_GAME = False        # Paused: Full-Game Spreads & Totals
 SCAN_HALVES_QUARTERS = True   # Active: 1st Half & 1st Quarter Spreads & Totals
 SCAN_PLAYER_PROPS = False     # Paused: Full-Game Player Props
@@ -35,7 +42,7 @@ MATINEE_CUTOFF_HOUR_CT = 17.5    # Games tipping at/before 5:30 PM CST activate 
 MATINEE_STOP_HOUR_CT = 16.08     # Matinee Shift exits cleanly by 4:05 PM CST before Evening Shift
 
 # Calibrated EV, Dislocation, Hit-Rate, Juice & Flat Sizing Controls
-FLAT_BET_UNITS = 1.0          # V16.3: Flat 1.0u per play across all markets
+FLAT_BET_UNITS = 1.0          # Flat 1.0u per play across all markets
 MIN_EDGE_TEAM_MARKETS = 0.110 # 11.0% EV for 1Q/1H Markets (and FG Spreads if re-enabled)
 MIN_EDGE_FG_TOTAL = 0.050     # 5.0% Calibrated EV for FG Totals (if re-enabled)
 MAX_FG_TOTAL_DISLOCATION = 6.5 # Blocks FG Totals disagreeing with consensus by > 6.5 pts
@@ -766,7 +773,7 @@ def sync_live_nba_data():
             cached["fatigue_map"]
         )
 
-    print("🔄 Syncing V16.3 NBA Engine: Live Pace, Splits, Uncapped 10-Book 1Q Starter Props & 1Q/1H Totals...")
+    print("🔄 Syncing V16.4 NBA Engine: Live Pace, Splits, Uncapped 10-Book 1Q Starter Props & 1Q/1H Totals...")
 
     # 1. Layer Official ESPN Season Averages on top of Fallback Dictionary
     espn_season_stats = fetch_espn_season_averages()
@@ -1401,13 +1408,27 @@ def get_matchup_dot(opp_rank, pick_dir):
         return "🟢" if opp_rank <= 10 else ("🔴" if opp_rank >= 21 else "🟡")
 
 def post_alert_to_discord(base_text, prefix="⏳ "):
-    if not DISCORD_WEBHOOK_URL:
-        print("⚠️ Error: DISCORD_WEBHOOK_URL secret is not set in GitHub Settings!")
-        return None
-    res = requests.post(f"{DISCORD_WEBHOOK_URL}?wait=true", json={"content": f"{prefix}{base_text}"})
-    if res.status_code in [200, 204]:
-        return res.json()["id"]
-    return None
+    """Posts to all configured Discord webhooks and returns a {slot: message_id} dict."""
+    if not DISCORD_WEBHOOKS:
+        print("⚠️ Error: No DISCORD_WEBHOOK_URL secrets are set in GitHub Settings!")
+        return {}
+    msg_ids = {}
+    for slot, webhook_url in DISCORD_WEBHOOKS.items():
+        try:
+            res = requests.post(
+                f"{webhook_url}?wait=true",
+                json={"content": f"{prefix}{base_text}"},
+                timeout=10
+            )
+            if res.status_code in [200, 204]:
+                data = res.json() if res.content else {}
+                if data.get("id"):
+                    msg_ids[slot] = data["id"]
+            else:
+                print(f"⚠️ Discord post error ({slot}, HTTP {res.status_code}): {res.text[:150]}")
+        except Exception as e:
+            print(f"⚠️ Discord post exception ({slot}): {e}")
+    return msg_ids
 
 def scan_all_fanduel_markets():
     # Free ESPN check first so idle hours spend 0 Odds API credits
@@ -1561,7 +1582,7 @@ def scan_all_fanduel_markets():
 
         fg_spread_abs = abs(stat_model_margin)
 
-        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V16.3) ---
+        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V16.4) ---
         if SCAN_FULL_GAME:
             for m in fd_markets:
                 if m["key"] == "totals":
@@ -1665,9 +1686,9 @@ def scan_all_fanduel_markets():
                                     f"🛡️ Opp Def: {opp_ab} **#{opp_def_rk}**{fat_note}  •  🕒 {time_short}\n"
                                     f"{DIVIDER}"
                                 )
-                                msg_id = post_alert_to_discord(base_text)
-                                if msg_id:
-                                    tracked_bets.append({"bet_key": bet_key, "message_id": msg_id, "away": away, "home": home, "market": "FG_SPREAD", "pick_team": pick_team, "line": pick_line, "juice": juice, "units": units, "base_text": base_text, "status": "PENDING"})
+                                msg_ids = post_alert_to_discord(base_text)
+                                if msg_ids:
+                                    tracked_bets.append({"bet_key": bet_key, "message_id": msg_ids.get("primary"), "message_ids": msg_ids, "away": away, "home": home, "market": "FG_SPREAD", "pick_team": pick_team, "line": pick_line, "juice": juice, "units": units, "base_text": base_text, "status": "PENDING"})
                                     already_posted.add(bet_key)
 
         # --- B. DEEP SCAN: UNCAPPED 1Q STARTER PROPS & 1H/1Q TOTALS/SPREADS (FLAT 1u) ---
@@ -1713,7 +1734,7 @@ def scan_all_fanduel_markets():
                 reg_q1_tot = PERIOD_TOTAL_SHRINKAGE * raw_q1_tot + (1.0 - PERIOD_TOTAL_SHRINKAGE) * (avg_q1_off * 2.0)
                 reg_h1_tot = PERIOD_TOTAL_SHRINKAGE * raw_h1_tot + (1.0 - PERIOD_TOTAL_SHRINKAGE) * (avg_h1_off * 2.0)
 
-                # --- B1. 1ST QUARTER STARTER PROPS (V16.3: UNCAPPED + FLAT 1u) ---
+                # --- B1. 1ST QUARTER STARTER PROPS (UNCAPPED + FLAT 1u) ---
                 if SCAN_Q1_PLAYER_PROPS:
                     q1_stat_map = {
                         "player_points_q1": "PTS",
@@ -1876,15 +1897,16 @@ def scan_all_fanduel_markets():
                     # Post best qualifying 1Q prop per player (no team cap)
                     for norm_p, cand_list in player_q1_candidates.items():
                         _, _, _, best_stat, best_text, best_payload = max(cand_list, key=lambda x: (x[0], x[1], x[2]))
-                        msg_id = post_alert_to_discord(best_text)
-                        if msg_id:
-                            best_payload["message_id"] = msg_id
+                        msg_ids = post_alert_to_discord(best_text)
+                        if msg_ids:
+                            best_payload["message_id"] = msg_ids.get("primary")
+                            best_payload["message_ids"] = msg_ids
                             tracked_bets.append(best_payload)
                             already_posted.add(best_payload["bet_key"])
                             posted_players_today.add((today_ct_str, norm_p))
                             q1_filter_stats[best_stat]["posted"] += 1
 
-                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V16.3) ---
+                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V16.4) ---
                 for m in fd_ev_markets:
                     m_key = m["key"]
 
@@ -1993,9 +2015,9 @@ def scan_all_fanduel_markets():
                                     f"⚡ {period_label} Matchup Sync  •  🕒 {time_short}\n"
                                     f"{DIVIDER}"
                                 )
-                                msg_id = post_alert_to_discord(base_text)
-                                if msg_id:
-                                    tracked_bets.append({"bet_key": bet_key, "message_id": msg_id, "away": away, "home": home, "market": m_key.upper(), "pick_team": pick_team, "line": pick_line, "juice": juice, "units": units, "base_text": base_text, "status": "PENDING"})
+                                msg_ids = post_alert_to_discord(base_text)
+                                if msg_ids:
+                                    tracked_bets.append({"bet_key": bet_key, "message_id": msg_ids.get("primary"), "message_ids": msg_ids, "away": away, "home": home, "market": m_key.upper(), "pick_team": pick_team, "line": pick_line, "juice": juice, "units": units, "base_text": base_text, "status": "PENDING"})
                                     already_posted.add(bet_key)
 
                     elif SCAN_PLAYER_PROPS and m_key in ["player_points", "player_rebounds", "player_assists", "player_points_rebounds_assists", "player_threes"]:
@@ -2181,9 +2203,10 @@ def scan_all_fanduel_markets():
         # --- C. POST SINGLE HIGHEST-EV TOTAL FOR THIS GAME (1H vs 1Q, OR FG IF RE-ENABLED) ---
         if game_total_candidates and not has_posted_game_total:
             best_edge, best_text, best_payload = max(game_total_candidates, key=lambda x: x[0])
-            msg_id = post_alert_to_discord(best_text)
-            if msg_id:
-                best_payload["message_id"] = msg_id
+            msg_ids = post_alert_to_discord(best_text)
+            if msg_ids:
+                best_payload["message_id"] = msg_ids.get("primary")
+                best_payload["message_ids"] = msg_ids
                 tracked_bets.append(best_payload)
                 already_posted.add(best_payload["bet_key"])
 
@@ -2206,17 +2229,18 @@ def scan_all_fanduel_markets():
 
         top_fg_plays = sorted(best_by_team.values(), key=lambda x: x[0], reverse=True)[:remaining_fg_slots]
         for edge, norm_p, p_team, base_text, payload in top_fg_plays:
-            msg_id = post_alert_to_discord(base_text)
-            if msg_id:
-                payload["message_id"] = msg_id
+            msg_ids = post_alert_to_discord(base_text)
+            if msg_ids:
+                payload["message_id"] = msg_ids.get("primary")
+                payload["message_ids"] = msg_ids
                 tracked_bets.append(payload)
                 already_posted.add(payload["bet_key"])
                 posted_players_today.add((today_ct_str, norm_p))
                 posted_fg_teams_today.add((today_ct_str, p_team))
 
     print(
-        f"📊 V16.3 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
-        f"Scanned {games_in_window} game(s) | Credits Remaining: {last_credits_rem}"
+        f"📊 V16.4 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
+        f"Scanned {games_in_window} game(s) | Webhooks: {len(DISCORD_WEBHOOKS)} | Credits Remaining: {last_credits_rem}"
     )
     if games_in_window > 0:
         for stat_k in ["PTS", "REB", "AST"]:
@@ -2445,10 +2469,29 @@ def check_scores_and_grade_all_markets():
                     else:
                         outcome = "WIN" if ((actual_q1_stat > bet["line"]) if bet["pick_dir"] == "Over" else (actual_q1_stat < bet["line"])) else "LOSS"
 
-            if outcome is not None and DISCORD_WEBHOOK_URL:
+            if outcome is not None and DISCORD_WEBHOOKS:
                 icon = "✅" if outcome == "WIN" else ("➖" if outcome == "PUSH" else "❌")
-                patch_res = requests.patch(f"{DISCORD_WEBHOOK_URL}/messages/{bet['message_id']}", json={"content": f"{icon} {bet['base_text']}"})
-                if patch_res.status_code == 200:
+                target_msgs = bet.get("message_ids")
+                if not target_msgs and bet.get("message_id"):
+                    target_msgs = {"primary": bet["message_id"]}
+                any_patched = False
+                for slot, m_id in (target_msgs or {}).items():
+                    webhook_url = DISCORD_WEBHOOKS.get(slot)
+                    if not webhook_url or not m_id:
+                        continue
+                    try:
+                        patch_res = requests.patch(
+                            f"{webhook_url}/messages/{m_id}",
+                            json={"content": f"{icon} {bet['base_text']}"},
+                            timeout=10
+                        )
+                        if patch_res.status_code == 200:
+                            any_patched = True
+                        else:
+                            print(f"⚠️ Discord grade patch error ({slot}, HTTP {patch_res.status_code})")
+                    except Exception as e:
+                        print(f"⚠️ Discord grade patch exception ({slot}): {e}")
+                if any_patched:
                     bet["status"] = "GRADED"
                     bet["result"] = outcome
                     updated = True
@@ -2459,7 +2502,7 @@ def check_scores_and_grade_all_markets():
 
 if __name__ == "__main__":
     if "--grade-only" in sys.argv:
-        print("🏁 Running V16.3 Overnight Grading & Daily Recap Check...")
+        print(f"🏁 Running V16.4 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
         check_scores_and_grade_all_markets()
         print("✅ Grading pass complete.")
         sys.exit(0)
@@ -2470,9 +2513,9 @@ if __name__ == "__main__":
         if not has_early:
             print("☀️ No matinee games tipping at/before 5:30 PM CST today — exiting cleanly (0 credits used).")
             sys.exit(0)
-        print(f"🌅 MATINEE SHIFT ACTIVE (90m pre-tip window)! Early games detected: {', '.join(early_list)}")
+        print(f"🌅 MATINEE SHIFT ACTIVE (90m pre-tip window, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games detected: {', '.join(early_list)}")
     else:
-        print(f"🤖 LIVE NBA EV BOT (V16.3: UNCAPPED 1Q + 1Q/1H + FLAT 1u) IS LIVE!")
+        print(f"🤖 LIVE NBA EV BOT (V16.4: DUAL-DISCORD + UNCAPPED 1Q + 1Q/1H + FLAT 1u, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
 
     central_tz = pytz.timezone("America/Chicago")
     start_ts = time.time()

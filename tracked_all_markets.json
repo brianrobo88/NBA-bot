@@ -4679,5 +4679,74 @@
       "secondary": "1580775308791906355"
     },
     "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-11_San Antonio Spurs_vs_Boston Celtics_paul george_Q1_PTS",
+    "away": "San Antonio Spurs",
+    "home": "Boston Celtics",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Paul George",
+    "player_team": "Boston Celtics",
+    "stat": "PTS",
+    "line": 3.5,
+    "pick_dir": "Under",
+    "juice": -136,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "**Paul George \u2014 1Q Under 3.5 PTS** `(-136)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)**  \u2022  \ud83d\udcca 1Q Avg: **3.3**\n\ud83d\udfe2 vs SAS Def: **#5** *(F: #7)*  \u2022  \ud83c\udfc0 SAS@BOS *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581096016931856544",
+    "message_ids": {
+      "primary": "1581096016931856544",
+      "secondary": "1581096019767197848"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-11_San Antonio Spurs_vs_Boston Celtics_derrick white_Q1_PTS",
+    "away": "San Antonio Spurs",
+    "home": "Boston Celtics",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Derrick White",
+    "player_team": "Boston Celtics",
+    "stat": "PTS",
+    "line": 2.5,
+    "pick_dir": "Under",
+    "juice": -130,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "**Derrick White \u2014 1Q Under 2.5 PTS** `(-130)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)**  \u2022  \ud83d\udcca 1Q Avg: **1.4**\n\ud83d\udfe2 vs SAS Def: **#5** *(G: #12)*  \u2022  \ud83c\udfc0 SAS@BOS *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581096025869914337",
+    "message_ids": {
+      "primary": "1581096025869914337",
+      "secondary": "1581096027434258473"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-11_San Antonio Spurs_vs_Boston Celtics_jayson tatum_Q1_REB",
+    "away": "San Antonio Spurs",
+    "home": "Boston Celtics",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Jayson Tatum",
+    "player_team": "Boston Celtics",
+    "stat": "REB",
+    "line": 2.5,
+    "pick_dir": "Over",
+    "juice": 105,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Jayson Tatum \u2014 1Q Over 2.5 REB** `(+105 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)**  \u2022  \ud83d\udcca 1Q Avg: **3.5**\n\ud83d\udfe1 vs SAS Def: **#14** *(F: #19)*  \u2022  \ud83c\udfc0 SAS@BOS *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581096029623812240",
+    "message_ids": {
+      "primary": "1581096029623812240",
+      "secondary": "1581096030865195009"
+    },
+    "result": "WIN"
   }
 ]

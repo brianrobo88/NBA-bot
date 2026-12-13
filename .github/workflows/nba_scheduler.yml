@@ -2,13 +2,13 @@ name: NBA EV Bot
 
 on:
   schedule:
-    # Smart Matinee Check (10:17 AM CST = 16:17 UTC) — exits in 3s if no game <= 5:30 PM CST
+    # Smart Matinee Check (11:17 AM EST / 10:17 AM CST = 16:17 UTC)
     - cron: '17 16 * * *'
-    # Main Evening Shift (4:17 PM CST = 22:17 UTC) — runs 5.5h with 90m pre-tip scan window
+    # Main Evening Shift (5:17 PM EST / 4:17 PM CST = 22:17 UTC)
     - cron: '17 22 * * *'
-    # Overnight West Coast grading & Daily Recap (1:23 AM CST = 07:23 UTC)
+    # Overnight West Coast grading & Daily Recap (2:23 AM EST / 1:23 AM CST = 07:23 UTC)
     - cron: '23 7 * * *'
-    # Morning backup grading check (6:13 AM CST = 12:13 UTC)
+    # Morning backup grading check (7:13 AM EST / 6:13 AM CST = 12:13 UTC)
     - cron: '13 12 * * *'
   workflow_dispatch:
     inputs:
@@ -33,11 +33,13 @@ jobs:
   run-bot:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Checkout Latest Main
+        uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -51,9 +53,13 @@ jobs:
           DISCORD_WEBHOOK_URL_2: ${{ secrets.DISCORD_WEBHOOK_URL_2 }}
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: |
-          if [ "${{ github.event.schedule }}" = "23 7 * * *" ] || [ "${{ github.event.schedule }}" = "13 12 * * *" ] || [ "${{ github.event.inputs.mode }}" = "grade_only" ]; then
+          SCHED="${{ github.event.schedule }}"
+          MODE="${{ github.event.inputs.mode }}"
+          echo "Trigger schedule='${SCHED}' manual_mode='${MODE}'"
+
+          if [ "$SCHED" = "23 7 * * *" ] || [ "$SCHED" = "13 12 * * *" ] || [ "$MODE" = "grade_only" ]; then
             python Bot.py --grade-only
-          elif [ "${{ github.event.schedule }}" = "17 16 * * *" ] || [ "${{ github.event.inputs.mode }}" = "matinee" ]; then
+          elif [ "$SCHED" = "17 16 * * *" ] || [ "$MODE" = "matinee" ]; then
             python Bot.py --matinee
           else
             python Bot.py
@@ -69,6 +75,10 @@ jobs:
           done
           if ! git diff --staged --quiet; then
             git commit -m "chore: update tracked bets and recap state"
-            git pull --rebase origin ${{ github.ref_name }} || true
-            git push
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              git merge -X ours origin/main --no-edit
+            fi
+            git push origin HEAD:main
           fi

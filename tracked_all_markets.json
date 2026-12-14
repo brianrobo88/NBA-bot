@@ -5134,5 +5134,184 @@
       "secondary": "1581503224362569801"
     },
     "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-13_Houston Rockets_vs_Chicago Bulls_amen thompson_Q1_PTS",
+    "away": "Houston Rockets",
+    "home": "Chicago Bulls",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Amen Thompson",
+    "player_team": "Houston Rockets",
+    "stat": "PTS",
+    "line": 3.5,
+    "pick_dir": "Over",
+    "juice": 100,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "**Amen Thompson \u2014 1Q Over 3.5 PTS** `(+100)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **4.7**\n\ud83d\udfe2 vs CHI Def: **#24** *(G: #23)*  \u2022  \ud83c\udfc0 HOU@CHI *(5:12pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581810692951113841",
+    "message_ids": {
+      "primary": "1581810692951113841",
+      "secondary": "1581810694242697238"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-13_Houston Rockets_vs_Chicago Bulls_jabari smith_Q1_REB",
+    "away": "Houston Rockets",
+    "home": "Chicago Bulls",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Jabari Smith Jr",
+    "player_team": "Houston Rockets",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": -105,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Jabari Smith Jr \u2014 1Q Over 1.5 REB** `(-105 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **1.9**\n\ud83d\udfe1 vs CHI Def: **#24** *(F: #7)*  \u2022  \ud83c\udfc0 HOU@CHI *(5:12pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581810697212526754",
+    "message_ids": {
+      "primary": "1581810697212526754",
+      "secondary": "1581810697770106953"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-13_Los Angeles Clippers_vs_San Antonio Spurs_brook lopez_Q1_REB",
+    "away": "Los Angeles Clippers",
+    "home": "San Antonio Spurs",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Brook Lopez",
+    "player_team": "Los Angeles Clippers",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": -105,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Brook Lopez \u2014 1Q Over 1.5 REB** `(-105 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 9/10 (90%)**  \u2022  \ud83d\udcca 1Q Avg: **2.3**\n\ud83d\udfe1 vs SAS Def: **#18** *(C: #13)*  \u2022  \ud83c\udfc0 LAC@SAS *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581810701599772717",
+    "message_ids": {
+      "primary": "1581810701599772717",
+      "secondary": "1581810703122300989"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-13_Los Angeles Clippers_vs_San Antonio Spurs_rui hachimura_Q1_REB",
+    "away": "Los Angeles Clippers",
+    "home": "San Antonio Spurs",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Rui Hachimura",
+    "player_team": "Los Angeles Clippers",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": 110,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Rui Hachimura \u2014 1Q Over 1.5 REB** `(+110 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **2.2**\n\ud83d\udfe1 vs SAS Def: **#18** *(F: #18)*  \u2022  \ud83c\udfc0 LAC@SAS *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581810705332572181",
+    "message_ids": {
+      "primary": "1581810705332572181",
+      "secondary": "1581810705978359940"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-13_Los Angeles Clippers_vs_San Antonio Spurs_stephon castle_Q1_REB",
+    "away": "Los Angeles Clippers",
+    "home": "San Antonio Spurs",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Stephon Castle",
+    "player_team": "San Antonio Spurs",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": -125,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Stephon Castle \u2014 1Q Over 1.5 REB** `(-125 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)**  \u2022  \ud83d\udcca 1Q Avg: **2.1**\n\ud83d\udfe1 vs LAC Def: **#25** *(G: #9)* \u26a1+Usage  \u2022  \ud83c\udfc0 LAC@SAS *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581810707975119039",
+    "message_ids": {
+      "primary": "1581810707975119039",
+      "secondary": "1581810709132615933"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-13_New Orleans Pelicans_vs_Sacramento Kings_jeremiah fears_Q1_AST",
+    "away": "New Orleans Pelicans",
+    "home": "Sacramento Kings",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Jeremiah Fears",
+    "player_team": "New Orleans Pelicans",
+    "stat": "AST",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": -115,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Jeremiah Fears \u2014 1Q Over 1.5 AST** `(-115 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 8/10 (80%)**  \u2022  \ud83d\udcca 1Q Avg: **2.3**\n\ud83d\udfe1 vs SAC Def: **#18** *(G: #15)*  \u2022  \ud83c\udfc0 NOP@SAC *(8:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581833387998711829",
+    "message_ids": {
+      "primary": "1581833387998711829",
+      "secondary": "1581833388984238232"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-13_New Orleans Pelicans_vs_Sacramento Kings_zion williamson_Q1_REB",
+    "away": "New Orleans Pelicans",
+    "home": "Sacramento Kings",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Zion Williamson",
+    "player_team": "New Orleans Pelicans",
+    "stat": "REB",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "juice": 110,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "**Zion Williamson \u2014 1Q Over 1.5 REB** `(+110 \u2022 HR)`\n\ud83c\udfaf **L10 Hit Rate: 7/10 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **2.4**\n\ud83d\udfe1 vs SAC Def: **#22** *(F: #14)*  \u2022  \ud83c\udfc0 NOP@SAC *(8:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581833390733131848",
+    "message_ids": {
+      "primary": "1581833390733131848",
+      "secondary": "1581833391655886879"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-13_New Orleans Pelicans_vs_Sacramento Kings_totals_h1",
+    "away": "New Orleans Pelicans",
+    "home": "Sacramento Kings",
+    "market": "TOTALS_H1",
+    "line": 118.5,
+    "pick_dir": "Under",
+    "juice": -112,
+    "units": 1.0,
+    "base_text": "**NOP @ SAC \u2014 1H Under 118.5** `(-112)`\n\ud83d\udd25 **+11.6% EV**  \u2022  \ud83d\udcca Proj: **112.8** *(Mkt: 118.0)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 8:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1581848520296628439",
+    "message_ids": {
+      "primary": "1581848520296628439",
+      "secondary": "1581848521185828926"
+    },
+    "result": "LOSS"
   }
 ]

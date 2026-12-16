@@ -5970,12 +5970,12 @@
         "emp_pos_rk": 27,
         "matchup_strength": 28,
         "cushion_ratio": 0.275,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 39.0
       }
     ],
     "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(+106 \u2022 FD)`\n\u25ab\ufe0f **Donovan Clingan \u2014 Over 1.5 AST** `(-310)`\n   \ud83c\udfaf **9/10** *(Avg: 2.7)*  \u2022  \ud83d\udfe2 vs DEN Def: **#29** *(C: #30)*  \u2022  \ud83c\udfc0 DEN@POR *(10:10pm)*\n\u25ab\ufe0f **Victor Wembanyama \u2014 Over 29.5 PTS** `(-180)`\n   \ud83c\udfaf **9/10** *(Avg: 37.6)*  \u2022  \ud83d\udfe2 vs CLE Def: **#29** *(F: #27)*  \u2022  \ud83c\udfc0 SAS@CLE *(7:11pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(+106 \u2022 FD)`\n\u25ab\ufe0f **Donovan Clingan \u2014 Over 1.5 AST** `(-310)`\n   \ud83c\udfaf **9/10** *(Avg: 2.7)*  \u2022  \ud83d\udfe2 vs DEN Def: **#29** *(C: #30)*  \u2022  \ud83c\udfc0 DEN@POR *(10:10pm)*\n\u2705 **Victor Wembanyama \u2014 Over 29.5 PTS** `(-180)` *(Act: 39)*\n   \ud83c\udfaf **9/10** *(Avg: 37.6)*  \u2022  \ud83d\udfe2 vs CLE Def: **#29** *(F: #27)*  \u2022  \ud83c\udfc0 SAS@CLE *(7:11pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1582503374413103147",
     "message_ids": {
       "primary": "1582503374413103147",

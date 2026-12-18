@@ -6495,5 +6495,41 @@
       "secondary": "1582929067085271042"
     },
     "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-17_Dallas Mavericks_vs_Philadelphia 76ers_totals_h1",
+    "away": "Dallas Mavericks",
+    "home": "Philadelphia 76ers",
+    "market": "TOTALS_H1",
+    "line": 115.5,
+    "pick_dir": "Under",
+    "juice": -108,
+    "units": 1.0,
+    "base_text": "**DAL @ PHI \u2014 1H Under 115.5** `(-108)`\n\ud83d\udd25 **+11.7% EV**  \u2022  \ud83d\udcca Proj: **109.8** *(Mkt: 116.1)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 6:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1583269238028771442",
+    "message_ids": {
+      "primary": "1583269238028771442",
+      "secondary": "1583269240281239655"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-17_Atlanta Hawks_vs_Denver Nuggets_totals_h1",
+    "away": "Atlanta Hawks",
+    "home": "Denver Nuggets",
+    "market": "TOTALS_H1",
+    "line": 120.5,
+    "pick_dir": "Under",
+    "juice": -114,
+    "units": 1.0,
+    "base_text": "**ATL @ DEN \u2014 1H Under 120.5** `(-114)`\n\ud83d\udd25 **+13.4% EV**  \u2022  \ud83d\udcca Proj: **113.8** *(Mkt: 119.9)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 8:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1583284359358845020",
+    "message_ids": {
+      "primary": "1583284359358845020",
+      "secondary": "1583284360331792385"
+    },
+    "result": "LOSS"
   }
 ]

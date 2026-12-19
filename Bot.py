@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 import pytz
 
 # ==========================================
-# 1. CREDENTIALS & V17.1 CONFIGURATION
+# 1. CREDENTIALS & V17.2 CONFIGURATION
 # ==========================================
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 DISCORD_WEBHOOK_URL_2 = os.getenv("DISCORD_WEBHOOK_URL_2", "").strip()
@@ -30,7 +30,7 @@ THE_ODDS_API_KEY = (
     else _env_odds_key
 )
 
-# Market Toggles (V17.1: 2 Daily Full-Slate Builders + 90m Pre-Tip 1Q [7/10 & 4/5] & 1Q/1H)
+# Market Toggles (V17.2: 2 Daily Full-Slate Builders + 90m Pre-Tip 1Q [7/10 & 4/5] + Bounce-Back Tag)
 SCAN_BUILDER_PARLAYS = True   # Active: 2 Daily Full-Slate Builder Parlays (9/10 + Good Matchup)
 SCAN_FULL_GAME = False        # Paused: Full-Game Spreads & Totals
 SCAN_HALVES_QUARTERS = True   # Active: 1st Half & 1st Quarter Spreads & Totals (90m Window)
@@ -68,7 +68,7 @@ MAX_FG_TOTAL_DISLOCATION = 6.5 # Blocks FG Totals disagreeing with consensus by 
 MIN_EDGE_PLAYER_PROPS = 0.065 # 6.5% Calibrated EV for FG Props (if re-enabled)
 MAX_FG_PROP_GAP_PCT = 0.22    # Blocks FG Props where projection deviates > 22% from line
 MIN_Q1_L10_HITS = 7           # Strictly for 1Q Starter Props (>= 7 hits in Last 10 games)
-MIN_Q1_L5_HITS = 4            # V17.1: Must ALSO hit >= 4 of Last 5 games (both required)
+MIN_Q1_L5_HITS = 4            # Must ALSO hit >= 4 of Last 5 games (both required)
 MAX_FG_PROP_JUICE = -140      # Blocks heavily juiced FG props (e.g., -146)
 MAX_Q1_PROP_JUICE = -135      # Tightened to -135 for flat 1u profitability
 MAX_FG_PROPS_PER_DAY = 5      # Caps daily slate to top 5 highest-EV FG props (if re-enabled)
@@ -208,6 +208,13 @@ def parse_minutes(val):
         return float(s)
     except:
         return 0.0
+
+def format_stat_val(val):
+    try:
+        f = float(val)
+        return str(int(f)) if f.is_integer() else f"{f:.1f}"
+    except:
+        return str(val)
 
 def load_json(filename, default_val):
     if os.path.exists(filename):
@@ -831,7 +838,7 @@ def sync_live_nba_data():
             cached["fatigue_map"]
         )
 
-    print("🔄 Syncing V17.1 NBA Engine: Full-Game L10 Builder Logs, Live Pace, Splits, & 10-Book 1Q...")
+    print("🔄 Syncing V17.2 NBA Engine: Full-Game L10 Builder Logs, Live Pace, Splits, & 10-Book 1Q...")
 
     # 1. Layer Official ESPN Season Averages on top of Fallback Dictionary
     espn_season_stats = fetch_espn_season_averages()
@@ -1517,7 +1524,7 @@ def patch_discord_messages(bet, new_content):
     return any_patched
 
 def render_builder_text(bet):
-    """Renders a Builder Parlay card with live leg statuses and updated odds."""
+    """Renders a Builder Parlay card with live leg statuses, bounce-back tags, and updated odds."""
     b_num = bet.get("builder_num", 1)
     p_type = bet.get("parlay_type", "Cross-Game")
     legs = bet.get("legs", [])
@@ -1536,10 +1543,13 @@ def render_builder_text(bet):
             if act_val == "DNP":
                 act_str = " *(DNP - Void)*"
             else:
-                act_str = f" *(Act: {int(act_val) if float(act_val).is_integer() else act_val})*"
+                act_str = f" *(Act: {format_stat_val(act_val)})*"
+        bb_str = ""
+        if leg.get("missed_last") and leg.get("last_val") is not None:
+            bb_str = f"  •  🔄 **Bounce-Back** *(Last: {format_stat_val(leg['last_val'])})*"
         lines.append(
             f"{l_icon} **{leg['player']} — {leg['pick_dir']} {leg['line']} {leg['stat']}** `({int(leg['juice']):+d})`{act_str}\n"
-            f"   🎯 **{leg['hits']}/10** *(Avg: {leg['fg_avg']:.1f})*  •  🟢 vs {leg['opp_ab']} Def: **#{leg['opp_def_rk']}** *({leg['pos']}: #{leg['emp_pos_rk']})*  •  🏀 {leg['matchup']} *({leg['time_short']})*"
+            f"   🎯 **{leg['hits']}/10** *(Avg: {leg['fg_avg']:.1f})*{bb_str}  •  🟢 vs {leg['opp_ab']} Def: **#{leg['opp_def_rk']}** *({leg['pos']}: #{leg['emp_pos_rk']})*  •  🏀 {leg['matchup']} *({leg['time_short']})*"
         )
     lines.append(DIVIDER)
     return "\n".join(lines)
@@ -1548,6 +1558,7 @@ def select_best_builder_combo(legs_pool, used_players):
     """
     Finds the highest-quality 2–4 leg non-overlapping builder parlay with combined odds
     >= BUILDER_MIN_PARLAY_ODDS (-110) and <= BUILDER_MAX_PARLAY_ODDS (+260).
+    Applies a gentle tie-breaker nudge for bounce-back legs without requiring them.
     """
     avail = [lg for lg in legs_pool if lg["norm_p"] not in used_players]
     if len(avail) < BUILDER_MIN_LEGS:
@@ -1555,7 +1566,13 @@ def select_best_builder_combo(legs_pool, used_players):
 
     ranked_pool = sorted(
         avail,
-        key=lambda x: (x["hits"], x["matchup_strength"], x["cushion_ratio"], x["juice"]),
+        key=lambda x: (
+            x["hits"],
+            x["matchup_strength"],
+            1 if x.get("missed_last") else 0,
+            x["cushion_ratio"],
+            x["juice"]
+        ),
         reverse=True
     )[:20]
 
@@ -1592,6 +1609,7 @@ def select_best_builder_combo(legs_pool, used_players):
             avg_hits = float(np.mean([lg["hits"] for lg in combo]))
             avg_m_str = float(np.mean([lg["matchup_strength"] for lg in combo]))
             avg_cush = float(np.mean([lg["cushion_ratio"] for lg in combo]))
+            bounce_bonus = sum(0.35 for lg in combo if lg.get("missed_last"))
             leg_penalty = (k - 2) * 0.45
             odds_closeness = -abs(comb_dec - 2.15) * 0.65
 
@@ -1600,6 +1618,7 @@ def select_best_builder_combo(legs_pool, used_players):
                 + corr_bonus
                 + (avg_m_str * 0.15)
                 + min(avg_cush, 1.0) * 1.2
+                + bounce_bonus
                 - leg_penalty
                 + odds_closeness
             )
@@ -1615,6 +1634,7 @@ def scan_daily_builder_parlays():
     - Sweeps ALL remaining games on today's slate (independent of the 90-min 1Q window).
     - Posts up to MAX_BUILDERS_PER_DAY (2) non-overlapping 2–4 leg builders (>= -110 odds,
       >= 9/10 full-game L10 hit rate, green matchup).
+    - Tags bounce-back legs where the player missed the line in their previous game.
     - Once 2 builders post for today, immediately stops spending Odds API credits.
     """
     global _LAST_BUILDER_SWEEP_TS
@@ -1782,6 +1802,9 @@ def scan_daily_builder_parlays():
                     if (side == "Over" and emp_pos_rk < 16) or (side == "Under" and emp_pos_rk > 15):
                         continue
 
+                    last_val = fg_logs[-1]
+                    missed_last = (last_val <= line) if side == "Over" else (last_val >= line)
+
                     matchup_strength = blended_def_rk if side == "Over" else (31 - blended_def_rk)
                     cushion = (fg_avg - line) if side == "Over" else (line - fg_avg)
                     cushion_ratio = cushion / max(1.0, abs(line))
@@ -1803,6 +1826,8 @@ def scan_daily_builder_parlays():
                         "juice": juice,
                         "hits": hits,
                         "fg_avg": round(fg_avg, 1),
+                        "missed_last": bool(missed_last),
+                        "last_val": last_val,
                         "opp_ab": opp_ab_str,
                         "opp_def_rk": opp_def_rk,
                         "emp_pos_rk": emp_pos_rk,
@@ -1813,8 +1838,10 @@ def scan_daily_builder_parlays():
                     }
 
                     prev = best_legs_by_book[b_key].get(norm_p)
-                    cand_rank = (hits, juice, cushion_ratio)
-                    prev_rank = (prev["hits"], prev["juice"], prev["cushion_ratio"]) if prev else None
+                    cand_rank = (hits, juice, 1 if missed_last else 0, cushion_ratio)
+                    prev_rank = (
+                        prev["hits"], prev["juice"], 1 if prev.get("missed_last") else 0, prev["cushion_ratio"]
+                    ) if prev else None
                     if prev is None or cand_rank > prev_rank:
                         best_legs_by_book[b_key][norm_p] = leg_obj
 
@@ -1872,7 +1899,7 @@ def scan_daily_builder_parlays():
 
     book_counts = ", ".join(f"{BOOK_LABELS.get(bk, bk)}:{len(best_legs_by_book[bk])}" for bk in BUILDER_BOOK_PRIORITY)
     print(
-        f"🧩 V17.1 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
+        f"🧩 V17.2 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
         f"9/10 Green Legs [{book_counts}] | Posted {builders_posted_now} new "
         f"({len(existing_builders_today) + builders_posted_now}/{MAX_BUILDERS_PER_DAY} today) | "
         f"Credits Remaining: {last_credits_rem}"
@@ -2032,7 +2059,7 @@ def scan_all_fanduel_markets():
 
         fg_spread_abs = abs(stat_model_margin)
 
-        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.1) ---
+        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.2) ---
         if SCAN_FULL_GAME:
             for m in fd_markets:
                 if m["key"] == "totals":
@@ -2141,7 +2168,7 @@ def scan_all_fanduel_markets():
                                     tracked_bets.append({"bet_key": bet_key, "message_id": msg_ids.get("primary"), "message_ids": msg_ids, "away": away, "home": home, "market": "FG_SPREAD", "pick_team": pick_team, "line": pick_line, "juice": juice, "units": units, "base_text": base_text, "status": "PENDING"})
                                     already_posted.add(bet_key)
 
-        # --- B. DEEP SCAN: 1Q STARTER PROPS (7/10 AND 4/5, -135 CAP) & 1H/1Q TOTALS/SPREADS ---
+        # --- B. DEEP SCAN: 1Q STARTER PROPS (7/10 AND 4/5, -135 CAP, BOUNCE-BACK TAG) & 1H/1Q TOTALS ---
         if (SCAN_HALVES_QUARTERS or SCAN_PLAYER_PROPS or SCAN_Q1_PLAYER_PROPS) and (deep_scans_done < MAX_DEEP_SCAN_GAMES_PER_RUN):
             extra_markets = []
             if SCAN_HALVES_QUARTERS:
@@ -2325,13 +2352,17 @@ def scan_all_fanduel_markets():
                         n_games = len(q1_logs)
                         hit_rate = hits / float(n_games)
                         q1_avg = float(np.mean(q1_logs))
+                        last_q1_val = q1_logs[-1]
+                        missed_last = (last_q1_val <= line) if pick_dir == "Over" else (last_q1_val >= line)
+                        bb_tag = f"  •  🔄 **Bounce-Back** *(Last: {format_stat_val(last_q1_val)})*" if missed_last else ""
+
                         units = FLAT_BET_UNITS
                         usage_tag = " ⚡+Usage" if (usage_boost_mult >= 1.03 and pick_dir == "Over") else ""
                         book_tag = "" if best_book == "fanduel" else f" • {BOOK_LABELS.get(best_book, best_book.upper())}"
 
                         base_text = (
                             f"**{p_name} — 1Q {pick_dir} {line} {stat_code}** `({juice:+d}{book_tag})`\n"
-                            f"🎯 **L{n_games}: {hits}/{n_games} ({hit_rate*100:.0f}%) • L5: {l5_hits}/5**  •  📊 1Q Avg: **{q1_avg:.1f}**\n"
+                            f"🎯 **L{n_games}: {hits}/{n_games} ({hit_rate*100:.0f}%) • L5: {l5_hits}/5**  •  📊 1Q Avg: **{q1_avg:.1f}**{bb_tag}\n"
                             f"{dot} vs {opp_ab_str} Def: **#{opp_def_rk}** *({p_pos}: #{emp_pos_rk})*{usage_tag}  •  🏀 {a_ab}@{h_ab} *({time_short})*\n"
                             f"{DIVIDER}"
                         )
@@ -2346,6 +2377,8 @@ def scan_all_fanduel_markets():
                             "line": line,
                             "pick_dir": pick_dir,
                             "l5_hits": l5_hits,
+                            "missed_last": bool(missed_last),
+                            "last_val": last_q1_val,
                             "juice": juice,
                             "units": units,
                             "dot": dot,
@@ -2367,7 +2400,7 @@ def scan_all_fanduel_markets():
                             posted_players_today.add((today_ct_str, norm_p))
                             q1_filter_stats[best_stat]["posted"] += 1
 
-                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.1) ---
+                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.2) ---
                 for m in fd_ev_markets:
                     m_key = m["key"]
 
@@ -2700,7 +2733,7 @@ def scan_all_fanduel_markets():
                 posted_fg_teams_today.add((today_ct_str, p_team))
 
     print(
-        f"📊 V17.1 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
+        f"📊 V17.2 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
         f"Scanned {games_in_window} game(s) | Webhooks: {len(DISCORD_WEBHOOKS)} | Credits Remaining: {last_credits_rem}"
     )
     if games_in_window > 0:
@@ -3045,7 +3078,7 @@ def check_scores_and_grade_all_markets():
 
 if __name__ == "__main__":
     if "--grade-only" in sys.argv:
-        print(f"🏁 Running V17.1 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
+        print(f"🏁 Running V17.2 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
         check_scores_and_grade_all_markets()
         print("✅ Grading pass complete.")
         sys.exit(0)
@@ -3056,9 +3089,9 @@ if __name__ == "__main__":
         if not has_early:
             print("☀️ No matinee games tipping at/before 5:30 PM CST today — exiting cleanly (0 credits used).")
             sys.exit(0)
-        print(f"🌅 MATINEE SHIFT ACTIVE (90m 1Q [7/10 & 4/5] + Full-Slate Builders, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
+        print(f"🌅 MATINEE SHIFT ACTIVE (90m 1Q [7/10 & 4/5] + Full-Slate Builders + Bounce-Back, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
     else:
-        print(f"🤖 LIVE NBA EV BOT (V17.1: 2 DAILY BUILDERS + 90m 1Q [7/10 & 4/5, -135 CAP] + 1Q/1H + FLAT 1u, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
+        print(f"🤖 LIVE NBA EV BOT (V17.2: 2 DAILY BUILDERS + 90m 1Q [7/10 & 4/5, -135 CAP] + BOUNCE-BACK TAG + FLAT 1u, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
 
     central_tz = pytz.timezone("America/Chicago")
     start_ts = time.time()

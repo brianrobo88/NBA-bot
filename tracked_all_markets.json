@@ -6964,8 +6964,8 @@
         "emp_pos_rk": 29,
         "matchup_strength": 26,
         "cushion_ratio": 0.867,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 4.0
       },
       {
         "player": "Moussa Diabate",
@@ -6991,8 +6991,8 @@
         "emp_pos_rk": 24,
         "matchup_strength": 22,
         "cushion_ratio": 0.538,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 9.0
       },
       {
         "player": "Cooper Flagg",
@@ -7018,17 +7018,18 @@
         "emp_pos_rk": 21,
         "matchup_strength": 22,
         "cushion_ratio": 0.327,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 7.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (3 Legs)** `(+132 \u2022 HR)`\n\u25ab\ufe0f **Christian Braun \u2014 Over 1.5 AST** `(-275)`\n   \ud83c\udfaf **9/10** *(Avg: 2.8)*  \u2022  \ud83d\udfe2 vs LAL Def: **#24** *(G: #29)*  \u2022  \ud83c\udfc0 LAL@DEN *(8:10pm)*\n\u25ab\ufe0f **Moussa Diabate \u2014 Over 6.5 REB** `(-400)`\n   \ud83c\udfaf **9/10** *(Avg: 10.0)*  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 4)*  \u2022  \ud83d\udfe2 vs POR Def: **#19** *(F: #24)*  \u2022  \ud83c\udfc0 POR@CHA *(5:10pm)*\n\u25ab\ufe0f **Cooper Flagg \u2014 Over 5.5 REB** `(-275)`\n   \ud83c\udfaf **9/10** *(Avg: 7.3)*  \u2022  \ud83d\udfe2 vs CHI Def: **#22** *(F: #21)*  \u2022  \ud83c\udfc0 CHI@DAL *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (3 Legs)** `(+132 \u2022 HR)`\n\u2705 **Christian Braun \u2014 Over 1.5 AST** `(-275)` *(Act: 4)*\n   \ud83c\udfaf **9/10** *(Avg: 2.8)*  \u2022  \ud83d\udfe2 vs LAL Def: **#24** *(G: #29)*  \u2022  \ud83c\udfc0 LAL@DEN *(8:10pm)*\n\u2705 **Moussa Diabate \u2014 Over 6.5 REB** `(-400)` *(Act: 9)*\n   \ud83c\udfaf **9/10** *(Avg: 10.0)*  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 4)*  \u2022  \ud83d\udfe2 vs POR Def: **#19** *(F: #24)*  \u2022  \ud83c\udfc0 POR@CHA *(5:10pm)*\n\u2705 **Cooper Flagg \u2014 Over 5.5 REB** `(-275)` *(Act: 7)*\n   \ud83c\udfaf **9/10** *(Avg: 7.3)*  \u2022  \ud83d\udfe2 vs CHI Def: **#22** *(F: #21)*  \u2022  \ud83c\udfc0 CHI@DAL *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1583934857652736041",
     "message_ids": {
       "primary": "1583934857652736041",
       "secondary": "1583934858663690422"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-19_Portland Trail Blazers_vs_Charlotte Hornets_grayson allen_Q1_AST",
@@ -7048,11 +7049,82 @@
     "dot": "\ud83d\udfe2",
     "book": "hardrockbet",
     "base_text": "**Grayson Allen \u2014 1Q Under 0.5 AST** `(+100 \u2022 HR)`\n\ud83c\udfaf **L9: 8/9 (89%) \u2022 L5: 4/5**  \u2022  \ud83d\udcca 1Q Avg: **0.3**\n\ud83d\udfe2 vs POR Def: **#4** *(G: #3)*  \u2022  \ud83c\udfc0 POR@CHA *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1583965095254433835",
     "message_ids": {
       "primary": "1583965095254433835",
       "secondary": "1583965096223309957"
-    }
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-19_Chicago Bulls_vs_Dallas Mavericks_daniel gafford_Q1_PTS",
+    "away": "Chicago Bulls",
+    "home": "Dallas Mavericks",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Daniel Gafford",
+    "player_team": "Dallas Mavericks",
+    "stat": "PTS",
+    "line": 3.5,
+    "pick_dir": "Over",
+    "l5_hits": 5,
+    "missed_last": false,
+    "last_val": 4.0,
+    "juice": -106,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "fanduel",
+    "base_text": "**Daniel Gafford \u2014 1Q Over 3.5 PTS** `(-106)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 5/5**  \u2022  \ud83d\udcca 1Q Avg: **4.5**\n\ud83d\udfe1 vs CHI Def: **#21** *(F: #19)* \u26a1+Usage  \u2022  \ud83c\udfc0 CHI@DAL *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1584011509866959073",
+    "message_ids": {
+      "primary": "1584011509866959073",
+      "secondary": "1584011511075053589"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-19_Los Angeles Lakers_vs_Denver Nuggets_cameron johnson_Q1_PTS",
+    "away": "Los Angeles Lakers",
+    "home": "Denver Nuggets",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Cameron Johnson",
+    "player_team": "Denver Nuggets",
+    "stat": "PTS",
+    "line": 2.5,
+    "pick_dir": "Over",
+    "l5_hits": 4,
+    "missed_last": false,
+    "last_val": 5.0,
+    "juice": -104,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "fanduel",
+    "base_text": "**Cameron Johnson \u2014 1Q Over 2.5 PTS** `(-104)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 4/5**  \u2022  \ud83d\udcca 1Q Avg: **3.6**\n\ud83d\udfe1 vs LAL Def: **#9** *(F: #23)* \u26a1+Usage  \u2022  \ud83c\udfc0 LAL@DEN *(8:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1584011513604087941",
+    "message_ids": {
+      "primary": "1584011513604087941",
+      "secondary": "1584011514916896870"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-19_Los Angeles Lakers_vs_Denver Nuggets_totals_h1",
+    "away": "Los Angeles Lakers",
+    "home": "Denver Nuggets",
+    "market": "TOTALS_H1",
+    "line": 119.5,
+    "pick_dir": "Under",
+    "juice": -105,
+    "units": 1.0,
+    "base_text": "**LAL @ DEN \u2014 1H Under 119.5** `(-105)`\n\ud83d\udd25 **+16.1% EV**  \u2022  \ud83d\udcca Proj: **112.5** *(Mkt: 120.0)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 8:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1584011518922461185",
+    "message_ids": {
+      "primary": "1584011518922461185",
+      "secondary": "1584011519576907838"
+    },
+    "result": "LOSS"
   }
 ]

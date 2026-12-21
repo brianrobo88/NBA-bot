@@ -7161,8 +7161,8 @@
         "emp_pos_rk": 28,
         "matchup_strength": 27,
         "cushion_ratio": 0.444,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 16.0
       },
       {
         "player": "James Harden",
@@ -7188,8 +7188,8 @@
         "emp_pos_rk": 27,
         "matchup_strength": 27,
         "cushion_ratio": 0.933,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 2.0
       },
       {
         "player": "Brandin Podziemski",
@@ -7215,17 +7215,18 @@
         "emp_pos_rk": 18,
         "matchup_strength": 24,
         "cushion_ratio": 0.933,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 3.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (3 Legs)** `(+124 \u2022 FD)`\n\u25ab\ufe0f **Stephon Castle \u2014 Over 13.5 PTS** `(-310)`\n   \ud83c\udfaf **10/10** *(Avg: 19.5)*  \u2022  \ud83d\udfe2 vs NOP Def: **#26** *(G: #28)*  \u2022  \ud83c\udfc0 SAS@NOP *(6:10pm)*\n\u25ab\ufe0f **James Harden \u2014 Over 1.5 3PM** `(-360)`\n   \ud83c\udfaf **9/10** *(Avg: 2.9)*  \u2022  \ud83d\udfe2 vs UTA Def: **#27** *(G: #27)*  \u2022  \ud83c\udfc0 UTA@CLE *(5:10pm)*\n\u25ab\ufe0f **Brandin Podziemski \u2014 Over 1.5 3PM** `(-310)`\n   \ud83c\udfaf **9/10** *(Avg: 2.9)*  \u2022  \ud83d\udfe2 vs MIL Def: **#30** *(G: #18)*  \u2022  \ud83c\udfc0 GSW@MIL *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (3 Legs)** `(+124 \u2022 FD)`\n\u2705 **Stephon Castle \u2014 Over 13.5 PTS** `(-310)` *(Act: 16)*\n   \ud83c\udfaf **10/10** *(Avg: 19.5)*  \u2022  \ud83d\udfe2 vs NOP Def: **#26** *(G: #28)*  \u2022  \ud83c\udfc0 SAS@NOP *(6:10pm)*\n\u2705 **James Harden \u2014 Over 1.5 3PM** `(-360)` *(Act: 2)*\n   \ud83c\udfaf **9/10** *(Avg: 2.9)*  \u2022  \ud83d\udfe2 vs UTA Def: **#27** *(G: #27)*  \u2022  \ud83c\udfc0 UTA@CLE *(5:10pm)*\n\u2705 **Brandin Podziemski \u2014 Over 1.5 3PM** `(-310)` *(Act: 3)*\n   \ud83c\udfaf **9/10** *(Avg: 2.9)*  \u2022  \ud83d\udfe2 vs MIL Def: **#30** *(G: #18)*  \u2022  \ud83c\udfc0 GSW@MIL *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1584292260265070736",
     "message_ids": {
       "primary": "1584292260265070736",
       "secondary": "1584292261175365826"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-20_BUILDER_2",
@@ -7261,8 +7262,8 @@
         "emp_pos_rk": 27,
         "matchup_strength": 28,
         "cushion_ratio": 0.543,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 9.0
       },
       {
         "player": "Donovan Mitchell",
@@ -7288,8 +7289,8 @@
         "emp_pos_rk": 27,
         "matchup_strength": 27,
         "cushion_ratio": 0.344,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 28.0
       },
       {
         "player": "Darius Garland",
@@ -7315,17 +7316,18 @@
         "emp_pos_rk": 24,
         "matchup_strength": 21,
         "cushion_ratio": 0.273,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 13.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #2 \u2014 Cross-Game (3 Legs)** `(+110 \u2022 DK)`\n\u25ab\ufe0f **Julian Champagnie \u2014 Over 3.5 REB** `(-440)`\n   \ud83c\udfaf **9/10** *(Avg: 5.4)*  \u2022  \ud83d\udfe2 vs NOP Def: **#30** *(F: #27)*  \u2022  \ud83c\udfc0 SAS@NOP *(6:10pm)*\n\u25ab\ufe0f **Donovan Mitchell \u2014 Over 19.5 PTS** `(-414)`\n   \ud83c\udfaf **9/10** *(Avg: 26.2)*  \u2022  \ud83d\udfe2 vs UTA Def: **#27** *(G: #27)*  \u2022  \ud83c\udfc0 UTA@CLE *(5:10pm)*\n\u25ab\ufe0f **Darius Garland \u2014 Over 5.5 AST** `(-263)`\n   \ud83c\udfaf **9/10** *(Avg: 7.0)*  \u2022  \ud83d\udfe2 vs IND Def: **#18** *(G: #24)*  \u2022  \ud83c\udfc0 IND@LAC *(9:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #2 \u2014 Cross-Game (3 Legs)** `(+110 \u2022 DK)`\n\u2705 **Julian Champagnie \u2014 Over 3.5 REB** `(-440)` *(Act: 9)*\n   \ud83c\udfaf **9/10** *(Avg: 5.4)*  \u2022  \ud83d\udfe2 vs NOP Def: **#30** *(F: #27)*  \u2022  \ud83c\udfc0 SAS@NOP *(6:10pm)*\n\u2705 **Donovan Mitchell \u2014 Over 19.5 PTS** `(-414)` *(Act: 28)*\n   \ud83c\udfaf **9/10** *(Avg: 26.2)*  \u2022  \ud83d\udfe2 vs UTA Def: **#27** *(G: #27)*  \u2022  \ud83c\udfc0 UTA@CLE *(5:10pm)*\n\u2705 **Darius Garland \u2014 Over 5.5 AST** `(-263)` *(Act: 13)*\n   \ud83c\udfaf **9/10** *(Avg: 7.0)*  \u2022  \ud83d\udfe2 vs IND Def: **#18** *(G: #24)*  \u2022  \ud83c\udfc0 IND@LAC *(9:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1584292263599800351",
     "message_ids": {
       "primary": "1584292263599800351",
       "secondary": "1584292265302425682"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-20_Washington Wizards_vs_Brooklyn Nets_danny wolf_Q1_PTS",
@@ -7675,11 +7677,38 @@
     "dot": "\ud83d\udfe2",
     "book": "hardrockbet",
     "base_text": "**Isaiah Joe \u2014 1Q Under 0.5 REB** `(-115 \u2022 HR)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 4/5**  \u2022  \ud83d\udcca 1Q Avg: **0.6**\n\ud83d\udfe2 vs BOS Def: **#9** *(G: #5)*  \u2022  \ud83c\udfc0 DET@BOS *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1584368039686709412",
     "message_ids": {
       "primary": "1584368039686709412",
       "secondary": "1584368040840274062"
-    }
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-20_Indiana Pacers_vs_Los Angeles Clippers_darius garland_Q1_AST",
+    "away": "Indiana Pacers",
+    "home": "Los Angeles Clippers",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Darius Garland",
+    "player_team": "Los Angeles Clippers",
+    "stat": "AST",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "l5_hits": 4,
+    "missed_last": false,
+    "last_val": 5.0,
+    "juice": -115,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "hardrockbet",
+    "base_text": "**Darius Garland \u2014 1Q Over 1.5 AST** `(-115 \u2022 HR)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 4/5**  \u2022  \ud83d\udcca 1Q Avg: **3.0**\n\ud83d\udfe2 vs IND Def: **#18** *(G: #24)*  \u2022  \ud83c\udfc0 IND@LAC *(9:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1584386619648114849",
+    "message_ids": {
+      "primary": "1584386619648114849",
+      "secondary": "1584386620633915463"
+    },
+    "result": "WIN"
   }
 ]

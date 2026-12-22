@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pytz
 
 # ==========================================
-# 1. CREDENTIALS & V17.5 CONFIGURATION
+# 1. CREDENTIALS & V17.6 CONFIGURATION
 # ==========================================
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 DISCORD_WEBHOOK_URL_2 = os.getenv("DISCORD_WEBHOOK_URL_2", "").strip()
@@ -33,7 +33,7 @@ THE_ODDS_API_KEY = (
     else _env_odds_key
 )
 
-# Market Toggles (V17.5: Green-Only 1Q + Calibrated 1H/1Q Totals + -320 Builder Floor + V17.4 Gates)
+# Market Toggles (V17.6: Weekly Auto-Recap + Green-Only 1Q + Calibrated 1H/1Q + -320 Builders)
 SCAN_BUILDER_PARLAYS = True   # Active: 2 Daily Full-Slate Builder Parlays (9/10 + 60% Szn + Good Matchup)
 SCAN_FULL_GAME = False        # Paused: Full-Game Spreads & Totals
 SCAN_HALVES_QUARTERS = True   # Active: 1st Half & 1st Quarter Spreads & Totals (90m Window)
@@ -60,7 +60,7 @@ BUILDER_MAX_LEGS = 4             # Maximum legs per builder parlay
 BUILDER_MIN_PARLAY_ODDS = -110   # Minimum combined odds (-110 or better)
 BUILDER_MAX_PARLAY_ODDS = 260    # Soft ceiling (+260) to keep builders realistic
 BUILDER_MIN_L10_HITS = 9         # Strict >= 9/10 full-game L10 hit rate
-BUILDER_MIN_LEG_ODDS = -320      # V17.5: Tightened from -450 to -320 to avoid heavy-chalk landmines
+BUILDER_MIN_LEG_ODDS = -320      # Tightened to -320 to avoid heavy-chalk landmines
 BUILDER_MAX_LEG_ODDS = -115      # Steepest allowed alt leg (-115)
 BUILDER_BOOK_PRIORITY = ["fanduel", "draftkings", "hardrockbet"]
 BUILDER_MARKETS_LIST = (
@@ -78,8 +78,8 @@ MATINEE_STOP_HOUR_CT = 16.08     # Matinee Shift exits cleanly by 4:05 PM CST be
 # Calibrated EV, Dislocation, Hit-Rate, Juice & Flat Sizing Controls
 FLAT_BET_UNITS = 1.0              # Flat 1.0u per play across all markets
 MIN_EDGE_TEAM_MARKETS = 0.110     # 11.0% EV for 1Q/1H Spreads (and FG Spreads if re-enabled)
-MIN_EDGE_PERIOD_TOTAL = 0.065     # V17.5: 6.5% EV for 1Q/1H Totals (paired with 4.5-pt cap & 0.90 shrinkage)
-MAX_PERIOD_TOTAL_DISLOCATION = 4.5 # V17.5: Blocks 1Q/1H Totals disagreeing with consensus by > 4.5 pts
+MIN_EDGE_PERIOD_TOTAL = 0.065     # 6.5% EV for 1Q/1H Totals (paired with 4.5-pt cap & 0.90 shrinkage)
+MAX_PERIOD_TOTAL_DISLOCATION = 4.5 # Blocks 1Q/1H Totals disagreeing with consensus by > 4.5 pts
 MIN_EDGE_FG_TOTAL = 0.050         # 5.0% Calibrated EV for FG Totals (if re-enabled)
 MAX_FG_TOTAL_DISLOCATION = 6.5    # Blocks FG Totals disagreeing with consensus by > 6.5 pts
 MIN_EDGE_PLAYER_PROPS = 0.065     # 6.5% Calibrated EV for FG Props (if re-enabled)
@@ -143,7 +143,7 @@ NBA_STD_DEV_Q1_TOTAL = 8.2
 NBA_STD_DEV_Q1_SPREAD = 6.2
 DEFAULT_HCA = 2.2
 SPREAD_SHRINKAGE = 0.78       # Applied to true Net Rating differential (no double-halving)
-PERIOD_TOTAL_SHRINKAGE = 0.90 # V17.5: Light 10% league-avg regression (prevents artificial 1H Under bias)
+PERIOD_TOTAL_SHRINKAGE = 0.90 # Light 10% league-avg regression (prevents artificial 1H Under bias)
 
 # Venue-Specific Home Court Advantage (Altitude & Elite Home Tiers)
 TEAM_HCA = {
@@ -321,8 +321,8 @@ def fetch_today_espn_schedule_ct():
 
 def is_espn_slate_complete_for_date(d_str):
     """
-    Matinee Recap Guard: Verifies via ESPN's free scoreboard that every NBA game
-    scheduled on d_str (YYYY-MM-DD) has finished ('post') before firing the Daily Recap.
+    Matinee & Weekly Recap Guard: Verifies via ESPN's free scoreboard that every NBA game
+    scheduled on d_str (YYYY-MM-DD) has finished ('post') before firing a recap.
     """
     central_tz = pytz.timezone("America/Chicago")
     today_ct_str = datetime.now(timezone.utc).astimezone(central_tz).strftime("%Y-%m-%d")
@@ -886,7 +886,7 @@ def sync_live_nba_data():
             cached["traded_starter_cooldown"]
         )
 
-    print("🔄 Syncing V17.5 NBA Engine: Full-Season 1Q/FG Logs, Team L10 Starts, Trade Cooldown, Live Pace & DvP...")
+    print("🔄 Syncing V17.6 NBA Engine: Full-Season 1Q/FG Logs, Team L10 Starts, Trade Cooldown, Live Pace & DvP...")
 
     # 1. Layer Official ESPN Season Averages on top of Fallback Dictionary
     espn_season_stats = fetch_espn_season_averages()
@@ -1012,7 +1012,6 @@ def sync_live_nba_data():
             if res_item is not None:
                 fetched_summaries.append(res_item)
 
-    # Sort strictly chronologically so [-10:], [-5:], [-1] (Bounce-Back), L10 team games & trades are exact
     fetched_summaries.sort(key=lambda x: (x[0], x[2]))
 
     player_logs = {}
@@ -1222,7 +1221,6 @@ def sync_live_nba_data():
             "tag": "/".join(tags) if tags else ""
         }
 
-    # Exact last 10 completed event IDs for every NBA team
     team_last10_ev_map = {
         t_name: {ev for _, ev in sorted(ev_set)[-10:]}
         for t_name, ev_set in team_games_chron.items()
@@ -1282,7 +1280,6 @@ def sync_live_nba_data():
                 and (start_rate >= 0.60 or recent_starts >= 3)
             )
 
-            # Detect mid-season traded starter (played for Team A, now on Team B)
             g_teams = logs.get("GAME_TEAMS", [])
             if g_teams:
                 latest_box_team = g_teams[-1][2]
@@ -1325,7 +1322,6 @@ def sync_live_nba_data():
             live_team = espn_season_stats.get(norm_p, {}).get("TEAM", "")
             resolved_team = live_team if live_team in TEAM_ABBR else logs["TEAM"]
 
-            # Check whether player started strictly > 50% of their team's last 10 games
             team_l10_evs = team_last10_ev_map.get(resolved_team, set())
             team_l10_n = len(team_l10_evs)
             team_l10_starts = sum(
@@ -1385,7 +1381,6 @@ def sync_live_nba_data():
                 "TEAM": resolved_team
             }
 
-    # Apply any manual breaking-trade overrides
     for raw_t, trade_dt in MANUAL_TRADED_STARTERS.items():
         norm_t = normalize_team_name(raw_t)
         if norm_t in team_played_dates:
@@ -2194,7 +2189,7 @@ def scan_daily_builder_parlays():
 
     book_counts = ", ".join(f"{BOOK_LABELS.get(bk, bk)}:{len(best_legs_by_book[bk])}" for bk in BUILDER_BOOK_PRIORITY)
     print(
-        f"🧩 V17.5 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
+        f"🧩 V17.6 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
         f"9/10+60%Szn Green Legs ({BUILDER_MIN_LEG_ODDS} floor) [{book_counts}] | Posted {builders_posted_now} new "
         f"({len(existing_builders_today) + builders_posted_now}/{MAX_BUILDERS_PER_DAY} today) | "
         f"Credits Remaining: {last_credits_rem}"
@@ -2351,7 +2346,7 @@ def scan_all_fanduel_markets():
 
         fg_spread_abs = abs(stat_model_margin)
 
-        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.5) ---
+        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.6) ---
         if SCAN_FULL_GAME:
             for m in fd_markets:
                 if m["key"] == "totals":
@@ -2501,7 +2496,7 @@ def scan_all_fanduel_markets():
                 reg_q1_tot = PERIOD_TOTAL_SHRINKAGE * raw_q1_tot + (1.0 - PERIOD_TOTAL_SHRINKAGE) * (avg_q1_off * 2.0)
                 reg_h1_tot = PERIOD_TOTAL_SHRINKAGE * raw_h1_tot + (1.0 - PERIOD_TOTAL_SHRINKAGE) * (avg_h1_off * 2.0)
 
-                # --- B1. 1ST QUARTER STARTER PROPS (V17.5: GREEN-ONLY + 7/10 + 4/5 + 60% SZN + 5g TRADE COOL) ---
+                # --- B1. 1ST QUARTER STARTER PROPS (GREEN-ONLY + 7/10 + 4/5 + 60% SZN + 5g TRADE COOL) ---
                 if SCAN_Q1_PLAYER_PROPS:
                     q1_stat_map = {
                         "player_points_q1": "PTS",
@@ -2550,7 +2545,6 @@ def scan_all_fanduel_markets():
                         if p_team not in [home, away]:
                             continue
 
-                        # Trade Cooldown: Skip ALL 1Q props for teams < 5 games after trading for a starter
                         if p_team in traded_starter_cooldown:
                             q1_filter_stats[stat_code]["trade_cooldown"] += 1
                             continue
@@ -2699,7 +2693,6 @@ def scan_all_fanduel_markets():
                         }
                         player_q1_candidates.setdefault(norm_p, []).append((hit_rate, l5_hits, szn_rate, hits, juice, stat_code, base_text, payload))
 
-                    # Post best qualifying 1Q prop per player (no team cap)
                     for norm_p, cand_list in player_q1_candidates.items():
                         _, _, _, _, _, best_stat, best_text, best_payload = max(cand_list, key=lambda x: (x[0], x[1], x[2], x[3], x[4]))
                         msg_ids = post_alert_to_discord(best_text)
@@ -2711,7 +2704,7 @@ def scan_all_fanduel_markets():
                             posted_players_today.add((today_ct_str, norm_p))
                             q1_filter_stats[best_stat]["posted"] += 1
 
-                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.5) ---
+                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.6) ---
                 for m in fd_ev_markets:
                     m_key = m["key"]
 
@@ -2734,7 +2727,6 @@ def scan_all_fanduel_markets():
 
                             mkt_cons, mkt_prob = get_devigged_total_or_prop_consensus(other_ev_books, m_key, pick_dir, line)
 
-                            # V17.5: 4.5-pt max market-dislocation cap (stops fading extreme 119+ scoring games)
                             anchor_p_tot = mkt_cons if mkt_cons is not None else line
                             if abs(proj_period_tot - anchor_p_tot) > MAX_PERIOD_TOTAL_DISLOCATION:
                                 continue
@@ -3054,7 +3046,7 @@ def scan_all_fanduel_markets():
                 posted_fg_teams_today.add((today_ct_str, p_team))
 
     print(
-        f"📊 V17.5 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
+        f"📊 V17.6 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
         f"Scanned {games_in_window} game(s) | Webhooks: {len(DISCORD_WEBHOOKS)} | Credits Remaining: {last_credits_rem}"
     )
     if games_in_window > 0:
@@ -3070,6 +3062,31 @@ def scan_all_fanduel_markets():
             )
 
     save_json(TRACKER_FILE, tracked_bets)
+
+def _calc_subset_stats(bets):
+    """Returns (wins, losses, pushes, flat_1u_net) for a list of graded bets."""
+    w, l, p, net = 0, 0, 0, 0.0
+    for b in bets:
+        res = b.get("result")
+        j = int(b.get("juice", -110))
+        if res == "WIN":
+            w += 1
+            net += FLAT_BET_UNITS * profit_per_unit(j)
+        elif res == "LOSS":
+            l += 1
+            net -= FLAT_BET_UNITS
+        elif res == "PUSH":
+            p += 1
+    return w, l, p, net
+
+def _fmt_wl_net(w, l, net=None, show_pct=True):
+    pct = (w / float(w + l) * 100.0) if (w + l) > 0 else 0.0
+    out = f"**{w}–{l}**"
+    if show_pct and (w + l) > 0:
+        out += f" ({pct:.1f}%)"
+    if net is not None:
+        out += f" *({net:+.2f}u)*"
+    return out
 
 def post_daily_recaps_if_complete(tracked_bets):
     """Automatically posts a Daily W-L & Flat 1u Recap Card once the entire slate finishes."""
@@ -3088,37 +3105,22 @@ def post_daily_recaps_if_complete(tracked_bets):
         if not is_espn_slate_complete_for_date(d_str):
             continue
 
-        wins = [b for b in b_list if b.get("result") == "WIN"]
-        losses = [b for b in b_list if b.get("result") == "LOSS"]
-        tot_w, tot_l = len(wins), len(losses)
+        tot_w, tot_l, _, net_flat_u = _calc_subset_stats(b_list)
         if (tot_w + tot_l) == 0:
             continue
 
-        win_pct = (tot_w / (tot_w + tot_l)) * 100.0
-        net_flat_u = 0.0
-        bld_net_u = 0.0
-        for b in b_list:
-            j = int(b.get("juice", -110))
-            delta = 0.0
-            if b.get("result") == "WIN":
-                delta = FLAT_BET_UNITS * profit_per_unit(j)
-            elif b.get("result") == "LOSS":
-                delta = -FLAT_BET_UNITS
-            net_flat_u += delta
-            if b.get("market") == "BUILDER_PARLAY":
-                bld_net_u += delta
-
-        prop_w = sum(1 for b in wins if b.get("market") == "PLAYER_PROP")
-        prop_l = sum(1 for b in losses if b.get("market") == "PLAYER_PROP")
-        q1p_w = sum(1 for b in wins if b.get("market") == "PLAYER_PROP_Q1")
-        q1p_l = sum(1 for b in losses if b.get("market") == "PLAYER_PROP_Q1")
-        fg_w = sum(1 for b in wins if b.get("market") in ["FG_TOTAL", "FG_SPREAD"])
-        fg_l = sum(1 for b in losses if b.get("market") in ["FG_TOTAL", "FG_SPREAD"])
-        per_w = sum(1 for b in wins if b.get("market") in ["TOTALS_Q1", "SPREADS_Q1", "TOTALS_H1", "SPREADS_H1"])
-        per_l = sum(1 for b in losses if b.get("market") in ["TOTALS_Q1", "SPREADS_Q1", "TOTALS_H1", "SPREADS_H1"])
+        win_pct = (tot_w / float(tot_w + tot_l)) * 100.0
+        fg_props = [b for b in b_list if b.get("market") == "PLAYER_PROP"]
+        q1_props = [b for b in b_list if b.get("market") == "PLAYER_PROP_Q1"]
+        fg_team = [b for b in b_list if b.get("market") in ["FG_TOTAL", "FG_SPREAD"]]
+        per_team = [b for b in b_list if b.get("market") in ["TOTALS_Q1", "SPREADS_Q1", "TOTALS_H1", "SPREADS_H1"]]
         builders = [b for b in b_list if b.get("market") == "BUILDER_PARLAY"]
-        bld_w = sum(1 for b in builders if b.get("result") == "WIN")
-        bld_l = sum(1 for b in builders if b.get("result") == "LOSS")
+
+        prop_w, prop_l, _, _ = _calc_subset_stats(fg_props)
+        q1p_w, q1p_l, _, _ = _calc_subset_stats(q1_props)
+        fg_w, fg_l, _, _ = _calc_subset_stats(fg_team)
+        per_w, per_l, _, _ = _calc_subset_stats(per_team)
+        bld_w, bld_l, _, bld_net_u = _calc_subset_stats(builders)
 
         breakdown_parts = [
             f"🎯 1Q Props: **{q1p_w}–{q1p_l}**",
@@ -3154,11 +3156,159 @@ def post_daily_recaps_if_complete(tracked_bets):
             recaps_posted.add(d_str)
             save_json(RECAP_POSTED_FILE, list(recaps_posted))
 
+def post_weekly_recaps_if_complete(tracked_bets):
+    """
+    V17.6 Weekly Auto-Recap:
+    Posts a Monday–Sunday performance report once Sunday's slate finishes grading,
+    breaking down Builders (tickets + legs by stat), 1Q Props (by stat & Over/Under),
+    1Q/1H Totals/Spreads, and Bounce-Back / Non-Regular Starter diagnostic tags.
+    Stores posted week keys in daily_recaps_posted.json so no workflow YAML edit is needed.
+    """
+    recaps_posted = set(load_json(RECAP_POSTED_FILE, []))
+    central_tz = pytz.timezone("America/Chicago")
+    today_ct = datetime.now(timezone.utc).astimezone(central_tz).date()
+
+    # Most recently completed Mon–Sun week
+    this_monday = today_ct - timedelta(days=today_ct.weekday())
+    week_start = this_monday - timedelta(days=7)
+    week_end = this_monday - timedelta(days=1)
+    week_start_str = week_start.strftime("%Y-%m-%d")
+    week_end_str = week_end.strftime("%Y-%m-%d")
+    week_key = f"WEEKLY_{week_start_str}_to_{week_end_str}"
+
+    if week_key in recaps_posted:
+        return
+
+    week_bets = []
+    for b in tracked_bets:
+        d_str = b.get("bet_key", "")[:10]
+        if len(d_str) == 10 and d_str[4] == "-" and d_str[7] == "-":
+            if week_start_str <= d_str <= week_end_str:
+                week_bets.append(b)
+
+    if not week_bets:
+        return
+    if any(b.get("status") == "PENDING" for b in week_bets):
+        return
+    if not is_espn_slate_complete_for_date(week_end_str):
+        return
+
+    tot_w, tot_l, _, tot_net = _calc_subset_stats(week_bets)
+    if (tot_w + tot_l) == 0:
+        return
+    tot_pct = (tot_w / float(tot_w + tot_l)) * 100.0
+
+    builders = [b for b in week_bets if b.get("market") == "BUILDER_PARLAY"]
+    q1_props = [b for b in week_bets if b.get("market") == "PLAYER_PROP_Q1"]
+    fg_props = [b for b in week_bets if b.get("market") == "PLAYER_PROP"]
+    per_team = [b for b in week_bets if b.get("market") in ["TOTALS_Q1", "SPREADS_Q1", "TOTALS_H1", "SPREADS_H1"]]
+    fg_team = [b for b in week_bets if b.get("market") in ["FG_TOTAL", "FG_SPREAD"]]
+
+    lines = [
+        f"**📅 NBA BOT WEEKLY RECAP ({week_start_str} to {week_end_str})**",
+        f"🏆 **Overall: {tot_w}–{tot_l} ({tot_pct:.1f}%)**  •  💰 **Net: {tot_net:+.2f}u** *(1u Flat)*",
+        ""
+    ]
+
+    # 1. Builders Breakdown (Tickets + Legs by Stat)
+    if builders:
+        bw, bl, _, b_net = _calc_subset_stats(builders)
+        all_legs = [lg for b in builders for lg in b.get("legs", [])]
+        leg_w = sum(1 for lg in all_legs if lg.get("status") == "WIN")
+        leg_l = sum(1 for lg in all_legs if lg.get("status") == "LOSS")
+        leg_str = f"  •  Legs: {_fmt_wl_net(leg_w, leg_l)}" if (leg_w + leg_l) > 0 else ""
+        lines.append(f"**🧩 Builders:** {_fmt_wl_net(bw, bl, b_net)}{leg_str}")
+
+        leg_stat_parts = []
+        for sk in ["PTS", "REB", "AST", "3PM"]:
+            sw = sum(1 for lg in all_legs if lg.get("stat") == sk and lg.get("status") == "WIN")
+            sl = sum(1 for lg in all_legs if lg.get("stat") == sk and lg.get("status") == "LOSS")
+            if (sw + sl) > 0:
+                leg_stat_parts.append(f"{sk} **{sw}–{sl}**")
+        if leg_stat_parts:
+            lines.append(f"  ↳ Legs by Stat: {' • '.join(leg_stat_parts)}")
+    else:
+        lines.append("**🧩 Builders:** No plays settled this week")
+
+    # 2. 1Q Props Breakdown (Overall + By Stat + Over vs. Under)
+    if q1_props:
+        qw, ql, _, q_net = _calc_subset_stats(q1_props)
+        lines.append(f"**🎯 1Q Props:** {_fmt_wl_net(qw, ql, q_net)}")
+
+        stat_parts = []
+        for sk in ["PTS", "REB", "AST"]:
+            sub = [b for b in q1_props if b.get("stat") == sk]
+            sw, sl, _, s_net = _calc_subset_stats(sub)
+            if (sw + sl) > 0:
+                stat_parts.append(f"{sk} {_fmt_wl_net(sw, sl, s_net, show_pct=False)}")
+        if stat_parts:
+            lines.append(f"  ↳ By Stat: {' • '.join(stat_parts)}")
+
+        side_parts = []
+        for side_lbl, side_key in [("Overs", "Over"), ("Unders", "Under")]:
+            sub = [b for b in q1_props if b.get("pick_dir") == side_key]
+            sw, sl, _, s_net = _calc_subset_stats(sub)
+            if (sw + sl) > 0:
+                side_parts.append(f"{side_lbl} {_fmt_wl_net(sw, sl, s_net, show_pct=False)}")
+        if side_parts:
+            lines.append(f"  ↳ By Side: {' • '.join(side_parts)}")
+    else:
+        lines.append("**🎯 1Q Props:** No plays settled this week")
+
+    # 3. 1Q/1H Period Team Totals & Spreads
+    if per_team:
+        pw, pl, _, p_net = _calc_subset_stats(per_team)
+        per_overs = [b for b in per_team if b.get("pick_dir") == "Over"]
+        per_unders = [b for b in per_team if b.get("pick_dir") == "Under"]
+        ow, ol, _, _ = _calc_subset_stats(per_overs)
+        uw, ul, _, _ = _calc_subset_stats(per_unders)
+        split_note = ""
+        if (ow + ol + uw + ul) > 0:
+            split_note = f"  *(Overs: {ow}–{ol} | Unders: {uw}–{ul})*"
+        lines.append(f"**⚡ 1Q/1H Team:** {_fmt_wl_net(pw, pl, p_net)}{split_note}")
+
+    # 4. Full-Game Props & Team (only shown if any settled that week)
+    if fg_props:
+        fpw, fpl, _, fp_net = _calc_subset_stats(fg_props)
+        lines.append(f"**🏀 FG Props:** {_fmt_wl_net(fpw, fpl, fp_net)}")
+    if fg_team:
+        ftw, ftl, _, ft_net = _calc_subset_stats(fg_team)
+        lines.append(f"**🛡️ FG Team:** {_fmt_wl_net(ftw, ftl, ft_net)}")
+
+    # 5. Diagnostic Tag Splits (Bounce-Back & Non-Regular Starter)
+    tag_parts = []
+    bb_q1 = [b for b in q1_props if b.get("missed_last")]
+    bb_qw, bb_ql, _, bb_qnet = _calc_subset_stats(bb_q1)
+    if (bb_qw + bb_ql) > 0:
+        tag_parts.append(f"🔄 Bounce-Back 1Q: {_fmt_wl_net(bb_qw, bb_ql, bb_qnet, show_pct=False)}")
+
+    bb_legs = [lg for b in builders for lg in b.get("legs", []) if lg.get("missed_last")]
+    bb_lw = sum(1 for lg in bb_legs if lg.get("status") == "WIN")
+    bb_ll = sum(1 for lg in bb_legs if lg.get("status") == "LOSS")
+    if (bb_lw + bb_ll) > 0:
+        tag_parts.append(f"🔄 Builder Legs: **{bb_lw}–{bb_ll}**")
+
+    non_start_q1 = [b for b in q1_props if b.get("not_normal_starter")]
+    ns_w, ns_l, _, ns_net = _calc_subset_stats(non_start_q1)
+    if (ns_w + ns_l) > 0:
+        tag_parts.append(f"⚠️ Not Reg. Starter 1Q: {_fmt_wl_net(ns_w, ns_l, ns_net, show_pct=False)}")
+
+    if tag_parts:
+        lines.append(f"**🔍 Tag Splits:** {' • '.join(tag_parts)}")
+
+    lines.append(DIVIDER)
+
+    if post_alert_to_discord("\n".join(lines), prefix=""):
+        recaps_posted.add(week_key)
+        save_json(RECAP_POSTED_FILE, list(recaps_posted))
+        print(f"📅 Posted Weekly Recap for {week_start_str} to {week_end_str}!")
+
 def check_scores_and_grade_all_markets():
     tracked_bets = load_json(TRACKER_FILE, [])
     pending = [b for b in tracked_bets if b["status"] == "PENDING"]
     if not pending:
         post_daily_recaps_if_complete(tracked_bets)
+        post_weekly_recaps_if_complete(tracked_bets)
         return
 
     central_tz = pytz.timezone("America/Chicago")
@@ -3394,10 +3544,17 @@ def check_scores_and_grade_all_markets():
     if updated:
         save_json(TRACKER_FILE, tracked_bets)
     post_daily_recaps_if_complete(tracked_bets)
+    post_weekly_recaps_if_complete(tracked_bets)
 
 if __name__ == "__main__":
+    if "--weekly-recap" in sys.argv:
+        print(f"📅 Running V17.6 Weekly Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
+        post_weekly_recaps_if_complete(load_json(TRACKER_FILE, []))
+        print("✅ Weekly recap check complete.")
+        sys.exit(0)
+
     if "--grade-only" in sys.argv:
-        print(f"🏁 Running V17.5 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
+        print(f"🏁 Running V17.6 Overnight Grading, Daily & Weekly Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
         check_scores_and_grade_all_markets()
         print("✅ Grading pass complete.")
         sys.exit(0)
@@ -3408,9 +3565,9 @@ if __name__ == "__main__":
         if not has_early:
             print("☀️ No matinee games tipping at/before 5:30 PM CST today — exiting cleanly (0 credits used).")
             sys.exit(0)
-        print(f"🌅 MATINEE SHIFT ACTIVE (V17.5: Green-Only 1Q + Calibrated 1H/1Q + -320 Builders, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
+        print(f"🌅 MATINEE SHIFT ACTIVE (V17.6: Weekly Recap + Green-Only 1Q + Calibrated 1H/1Q + -320 Builders, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
     else:
-        print(f"🤖 LIVE NBA EV BOT (V17.5: -320 BUILDERS + GREEN-ONLY 1Q [7/10, 4/5, 60% SZN, 5g TRADE COOL] + CALIBRATED 1H/1Q, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
+        print(f"🤖 LIVE NBA EV BOT (V17.6: WEEKLY RECAP + -320 BUILDERS + GREEN-ONLY 1Q [7/10, 4/5, 60% SZN, 5g TRADE COOL] + CALIBRATED 1H/1Q, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
 
     central_tz = pytz.timezone("America/Chicago")
     start_ts = time.time()

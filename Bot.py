@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pytz
 
 # ==========================================
-# 1. CREDENTIALS & V17.4 CONFIGURATION
+# 1. CREDENTIALS & V17.5 CONFIGURATION
 # ==========================================
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 DISCORD_WEBHOOK_URL_2 = os.getenv("DISCORD_WEBHOOK_URL_2", "").strip()
@@ -33,19 +33,19 @@ THE_ODDS_API_KEY = (
     else _env_odds_key
 )
 
-# Market Toggles (V17.4: Full-Season 60% Gate + 5g Trade Cooldown + Star Rest + Starter Warning)
+# Market Toggles (V17.5: Green-Only 1Q + Calibrated 1H/1Q Totals + -320 Builder Floor + V17.4 Gates)
 SCAN_BUILDER_PARLAYS = True   # Active: 2 Daily Full-Slate Builder Parlays (9/10 + 60% Szn + Good Matchup)
 SCAN_FULL_GAME = False        # Paused: Full-Game Spreads & Totals
 SCAN_HALVES_QUARTERS = True   # Active: 1st Half & 1st Quarter Spreads & Totals (90m Window)
 SCAN_PLAYER_PROPS = False     # Paused: Full-Game Single Player Props
 SCAN_PRA_AND_3PM = False      # Only applies when SCAN_PLAYER_PROPS = True
-SCAN_Q1_PLAYER_PROPS = True   # Active: Uncapped 1Q Starter Props (7/10 L10, 4/5 L5, 60% Szn, 90m Window)
+SCAN_Q1_PLAYER_PROPS = True   # Active: Green-Only 1Q Starter Props (7/10 L10, 4/5 L5, 60% Szn, 90m Window)
 
 # Season Gate, Trade Cooldown, Starter Warning & Star-Rest Controls
 SEASON_START_DATE = "2026-10-20"       # Pulls full regular-season logs from opening night onward
 MIN_SEASON_HIT_RATE = 0.60             # Player must hit the posted line in >= 60% of season games
 TRADE_COOLDOWN_GAMES = 5               # Blocks ALL 1Q props for a team for 5 games after trading for a starter
-NORMAL_STARTER_TEAM_L10_MIN_PCT = 0.50 # V17.4: Warn if player hasn't started > 50% (6+/10) of team's L10 games
+NORMAL_STARTER_TEAM_L10_MIN_PCT = 0.50 # Warn if player hasn't started > 50% (6+/10) of team's L10 games
 # Optional instant override if breaking trade news hits before ESPN updates rosters:
 # Example: MANUAL_TRADED_STARTERS = {"Chicago Bulls": "2026-12-22"}
 MANUAL_TRADED_STARTERS = {}
@@ -60,7 +60,7 @@ BUILDER_MAX_LEGS = 4             # Maximum legs per builder parlay
 BUILDER_MIN_PARLAY_ODDS = -110   # Minimum combined odds (-110 or better)
 BUILDER_MAX_PARLAY_ODDS = 260    # Soft ceiling (+260) to keep builders realistic
 BUILDER_MIN_L10_HITS = 9         # Strict >= 9/10 full-game L10 hit rate
-BUILDER_MIN_LEG_ODDS = -450      # Deepest allowed alt leg (-450)
+BUILDER_MIN_LEG_ODDS = -320      # V17.5: Tightened from -450 to -320 to avoid heavy-chalk landmines
 BUILDER_MAX_LEG_ODDS = -115      # Steepest allowed alt leg (-115)
 BUILDER_BOOK_PRIORITY = ["fanduel", "draftkings", "hardrockbet"]
 BUILDER_MARKETS_LIST = (
@@ -76,17 +76,19 @@ MATINEE_CUTOFF_HOUR_CT = 17.5    # Games tipping at/before 5:30 PM CST activate 
 MATINEE_STOP_HOUR_CT = 16.08     # Matinee Shift exits cleanly by 4:05 PM CST before Evening Shift
 
 # Calibrated EV, Dislocation, Hit-Rate, Juice & Flat Sizing Controls
-FLAT_BET_UNITS = 1.0          # Flat 1.0u per play across all markets
-MIN_EDGE_TEAM_MARKETS = 0.110 # 11.0% EV for 1Q/1H Markets (and FG Spreads if re-enabled)
-MIN_EDGE_FG_TOTAL = 0.050     # 5.0% Calibrated EV for FG Totals (if re-enabled)
-MAX_FG_TOTAL_DISLOCATION = 6.5 # Blocks FG Totals disagreeing with consensus by > 6.5 pts
-MIN_EDGE_PLAYER_PROPS = 0.065 # 6.5% Calibrated EV for FG Props (if re-enabled)
-MAX_FG_PROP_GAP_PCT = 0.22    # Blocks FG Props where projection deviates > 22% from line
-MIN_Q1_L10_HITS = 7           # Strictly for 1Q Starter Props (>= 7 hits in Last 10 games)
-MIN_Q1_L5_HITS = 4            # Must ALSO hit >= 4 of Last 5 games (both required)
-MAX_FG_PROP_JUICE = -140      # Blocks heavily juiced FG props (e.g., -146)
-MAX_Q1_PROP_JUICE = -135      # Tightened to -135 for flat 1u profitability
-MAX_FG_PROPS_PER_DAY = 5      # Caps daily slate to top 5 highest-EV FG props (if re-enabled)
+FLAT_BET_UNITS = 1.0              # Flat 1.0u per play across all markets
+MIN_EDGE_TEAM_MARKETS = 0.110     # 11.0% EV for 1Q/1H Spreads (and FG Spreads if re-enabled)
+MIN_EDGE_PERIOD_TOTAL = 0.065     # V17.5: 6.5% EV for 1Q/1H Totals (paired with 4.5-pt cap & 0.90 shrinkage)
+MAX_PERIOD_TOTAL_DISLOCATION = 4.5 # V17.5: Blocks 1Q/1H Totals disagreeing with consensus by > 4.5 pts
+MIN_EDGE_FG_TOTAL = 0.050         # 5.0% Calibrated EV for FG Totals (if re-enabled)
+MAX_FG_TOTAL_DISLOCATION = 6.5    # Blocks FG Totals disagreeing with consensus by > 6.5 pts
+MIN_EDGE_PLAYER_PROPS = 0.065     # 6.5% Calibrated EV for FG Props (if re-enabled)
+MAX_FG_PROP_GAP_PCT = 0.22        # Blocks FG Props where projection deviates > 22% from line
+MIN_Q1_L10_HITS = 7               # Strictly for 1Q Starter Props (>= 7 hits in Last 10 games)
+MIN_Q1_L5_HITS = 4                # Must ALSO hit >= 4 of Last 5 games (both required)
+MAX_FG_PROP_JUICE = -140          # Blocks heavily juiced FG props (e.g., -146)
+MAX_Q1_PROP_JUICE = -135          # Tightened to -135 for flat 1u profitability
+MAX_FG_PROPS_PER_DAY = 5          # Caps daily slate to top 5 highest-EV FG props (if re-enabled)
 
 # 10 Valid Bookmakers across US / US2 / EU = exactly 1 region credit in The Odds API
 # (Do NOT pass 'regions' param when specifying cross-region 'bookmakers')
@@ -141,7 +143,7 @@ NBA_STD_DEV_Q1_TOTAL = 8.2
 NBA_STD_DEV_Q1_SPREAD = 6.2
 DEFAULT_HCA = 2.2
 SPREAD_SHRINKAGE = 0.78       # Applied to true Net Rating differential (no double-halving)
-PERIOD_TOTAL_SHRINKAGE = 0.75 # Regresses 1Q/1H totals toward league average
+PERIOD_TOTAL_SHRINKAGE = 0.90 # V17.5: Light 10% league-avg regression (prevents artificial 1H Under bias)
 
 # Venue-Specific Home Court Advantage (Altitude & Elite Home Tiers)
 TEAM_HCA = {
@@ -884,7 +886,7 @@ def sync_live_nba_data():
             cached["traded_starter_cooldown"]
         )
 
-    print("🔄 Syncing V17.4 NBA Engine: Full-Season 1Q/FG Logs, Team L10 Starts, Trade Cooldown, Live Pace & DvP...")
+    print("🔄 Syncing V17.5 NBA Engine: Full-Season 1Q/FG Logs, Team L10 Starts, Trade Cooldown, Live Pace & DvP...")
 
     # 1. Layer Official ESPN Season Averages on top of Fallback Dictionary
     espn_season_stats = fetch_espn_season_averages()
@@ -1323,7 +1325,7 @@ def sync_live_nba_data():
             live_team = espn_season_stats.get(norm_p, {}).get("TEAM", "")
             resolved_team = live_team if live_team in TEAM_ABBR else logs["TEAM"]
 
-            # V17.4: Check whether player started strictly > 50% of their team's last 10 games
+            # Check whether player started strictly > 50% of their team's last 10 games
             team_l10_evs = team_last10_ev_map.get(resolved_team, set())
             team_l10_n = len(team_l10_evs)
             team_l10_starts = sum(
@@ -1909,7 +1911,8 @@ def scan_daily_builder_parlays():
     """
     Full-Slate Builder Sweep:
     - Sweeps ALL remaining games on today's slate (independent of the 90-min 1Q window).
-    - Posts up to 2 non-overlapping 2–4 leg builders (>= -110 odds, >= 9/10 L10, >= 60% Szn, green matchup).
+    - Posts up to 2 non-overlapping 2–4 leg builders (>= -110 odds, >= 9/10 L10, >= 60% Szn,
+      leg floor -320, green matchup).
     - Flags non-regular starters (<= 50% of team's L10), rested stars, and bounce-back legs.
     """
     global _LAST_BUILDER_SWEEP_TS
@@ -2191,8 +2194,8 @@ def scan_daily_builder_parlays():
 
     book_counts = ", ".join(f"{BOOK_LABELS.get(bk, bk)}:{len(best_legs_by_book[bk])}" for bk in BUILDER_BOOK_PRIORITY)
     print(
-        f"🧩 V17.4 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
-        f"9/10+60%Szn Green Legs [{book_counts}] | Posted {builders_posted_now} new "
+        f"🧩 V17.5 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
+        f"9/10+60%Szn Green Legs ({BUILDER_MIN_LEG_ODDS} floor) [{book_counts}] | Posted {builders_posted_now} new "
         f"({len(existing_builders_today) + builders_posted_now}/{MAX_BUILDERS_PER_DAY} today) | "
         f"Credits Remaining: {last_credits_rem}"
     )
@@ -2273,7 +2276,7 @@ def scan_all_fanduel_markets():
         k: {
             "raw_players": 0, "not_starter": 0, "trade_cooldown": 0, "low_logs": 0,
             "lt_7_hits": 0, "lt_4_of_5": 0, "lt_60_szn": 0,
-            "heavy_juice": 0, "red_dot": 0, "cons_or_inj": 0, "posted": 0
+            "heavy_juice": 0, "non_green": 0, "cons_or_inj": 0, "posted": 0
         }
         for k in ["PTS", "REB", "AST"]
     }
@@ -2348,7 +2351,7 @@ def scan_all_fanduel_markets():
 
         fg_spread_abs = abs(stat_model_margin)
 
-        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.4) ---
+        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.5) ---
         if SCAN_FULL_GAME:
             for m in fd_markets:
                 if m["key"] == "totals":
@@ -2457,7 +2460,7 @@ def scan_all_fanduel_markets():
                                     tracked_bets.append({"bet_key": bet_key, "message_id": msg_ids.get("primary"), "message_ids": msg_ids, "away": away, "home": home, "market": "FG_SPREAD", "pick_team": pick_team, "line": pick_line, "juice": juice, "units": units, "base_text": base_text, "status": "PENDING"})
                                     already_posted.add(bet_key)
 
-        # --- B. DEEP SCAN: 1Q STARTER PROPS (7/10, 4/5, 60% SZN, 5g TRADE COOLDOWN, STARTER WARN) & 1H/1Q TOTALS ---
+        # --- B. DEEP SCAN: GREEN-ONLY 1Q STARTER PROPS & CALIBRATED 1H/1Q TOTALS/SPREADS ---
         if (SCAN_HALVES_QUARTERS or SCAN_PLAYER_PROPS or SCAN_Q1_PLAYER_PROPS) and (deep_scans_done < MAX_DEEP_SCAN_GAMES_PER_RUN):
             extra_markets = []
             if SCAN_HALVES_QUARTERS:
@@ -2498,7 +2501,7 @@ def scan_all_fanduel_markets():
                 reg_q1_tot = PERIOD_TOTAL_SHRINKAGE * raw_q1_tot + (1.0 - PERIOD_TOTAL_SHRINKAGE) * (avg_q1_off * 2.0)
                 reg_h1_tot = PERIOD_TOTAL_SHRINKAGE * raw_h1_tot + (1.0 - PERIOD_TOTAL_SHRINKAGE) * (avg_h1_off * 2.0)
 
-                # --- B1. 1ST QUARTER STARTER PROPS (7/10 L10, 4/5 L5, 60% SZN, 5g TRADE COOLDOWN) ---
+                # --- B1. 1ST QUARTER STARTER PROPS (V17.5: GREEN-ONLY + 7/10 + 4/5 + 60% SZN + 5g TRADE COOL) ---
                 if SCAN_Q1_PLAYER_PROPS:
                     q1_stat_map = {
                         "player_points_q1": "PTS",
@@ -2583,7 +2586,7 @@ def scan_all_fanduel_markets():
                         saw_4_of_5 = False
                         saw_60_szn = False
                         saw_playable_juice = False
-                        saw_non_red = False
+                        saw_green_dot = False
 
                         for (b_key, line), sides in entry["offers"].items():
                             if "Over" in sides:
@@ -2600,8 +2603,8 @@ def scan_all_fanduel_markets():
                                             if juice >= MAX_Q1_PROP_JUICE:
                                                 saw_playable_juice = True
                                                 dot = get_matchup_dot(blended_def_rk, "Over")
-                                                if dot != "🔴":
-                                                    saw_non_red = True
+                                                if dot == "🟢":
+                                                    saw_green_dot = True
                                                     comp_books = [bk for bk in all_ev_books if bk.get("key") != b_key]
                                                     mkt_cons, mkt_prob = get_devigged_total_or_prop_consensus(comp_books, m_key, "Over", line, p_name)
                                                     if mkt_cons is None or (mkt_cons - line) > -1.0:
@@ -2623,8 +2626,8 @@ def scan_all_fanduel_markets():
                                                 saw_playable_juice = True
                                                 if not (usage_boost_mult >= 1.03 or missing_team_mins >= 22.0 or missing_team_impact >= 25.0):
                                                     dot = get_matchup_dot(blended_def_rk, "Under")
-                                                    if dot != "🔴":
-                                                        saw_non_red = True
+                                                    if dot == "🟢":
+                                                        saw_green_dot = True
                                                         comp_books = [bk for bk in all_ev_books if bk.get("key") != b_key]
                                                         mkt_cons, mkt_prob = get_devigged_total_or_prop_consensus(comp_books, m_key, "Under", line, p_name)
                                                         if mkt_cons is None or (mkt_cons - line) < 1.0:
@@ -2640,8 +2643,8 @@ def scan_all_fanduel_markets():
                                 q1_filter_stats[stat_code]["lt_60_szn"] += 1
                             elif not saw_playable_juice:
                                 q1_filter_stats[stat_code]["heavy_juice"] += 1
-                            elif not saw_non_red:
-                                q1_filter_stats[stat_code]["red_dot"] += 1
+                            elif not saw_green_dot:
+                                q1_filter_stats[stat_code]["non_green"] += 1
                             else:
                                 q1_filter_stats[stat_code]["cons_or_inj"] += 1
                             continue
@@ -2708,7 +2711,7 @@ def scan_all_fanduel_markets():
                             posted_players_today.add((today_ct_str, norm_p))
                             q1_filter_stats[best_stat]["posted"] += 1
 
-                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.4) ---
+                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.5) ---
                 for m in fd_ev_markets:
                     m_key = m["key"]
 
@@ -2730,6 +2733,12 @@ def scan_all_fanduel_markets():
                             juice = int(over_o["price"]) if diff >= 0 else int(under_o["price"])
 
                             mkt_cons, mkt_prob = get_devigged_total_or_prop_consensus(other_ev_books, m_key, pick_dir, line)
+
+                            # V17.5: 4.5-pt max market-dislocation cap (stops fading extreme 119+ scoring games)
+                            anchor_p_tot = mkt_cons if mkt_cons is not None else line
+                            if abs(proj_period_tot - anchor_p_tot) > MAX_PERIOD_TOTAL_DISLOCATION:
+                                continue
+
                             if mkt_cons is not None:
                                 if (pick_dir == "Over" and (mkt_cons - line) <= -1.5) or (pick_dir == "Under" and (mkt_cons - line) >= 1.5):
                                     continue
@@ -2740,7 +2749,7 @@ def scan_all_fanduel_markets():
                             win_prob = (0.75 * stat_win_prob + 0.25 * mkt_prob) if mkt_prob is not None else stat_win_prob
                             edge = win_prob - american_to_implied_prob(juice)
 
-                            if edge >= MIN_EDGE_TEAM_MARKETS:
+                            if edge >= MIN_EDGE_PERIOD_TOTAL:
                                 ev_pct = edge * 100.0
                                 units = FLAT_BET_UNITS
                                 mkt_str = f" *(Mkt: {mkt_cons:.1f})*" if mkt_cons is not None else ""
@@ -3045,7 +3054,7 @@ def scan_all_fanduel_markets():
                 posted_fg_teams_today.add((today_ct_str, p_team))
 
     print(
-        f"📊 V17.4 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
+        f"📊 V17.5 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
         f"Scanned {games_in_window} game(s) | Webhooks: {len(DISCORD_WEBHOOKS)} | Credits Remaining: {last_credits_rem}"
     )
     if games_in_window > 0:
@@ -3057,7 +3066,7 @@ def scan_all_fanduel_markets():
                 f"Players:{st['raw_players']} -> Posted:{st['posted']} "
                 f"(NoStart:{st['not_starter']}, TradeCool:{st['trade_cooldown']}, LowLogs:{st['low_logs']}, "
                 f"<7/10:{st['lt_7_hits']}, <4/5:{st['lt_4_of_5']}, <60%Szn:{st['lt_60_szn']}, "
-                f"Juice<{MAX_Q1_PROP_JUICE}:{st['heavy_juice']}, Red:{st['red_dot']}, Cons/Inj:{st['cons_or_inj']})"
+                f"Juice<{MAX_Q1_PROP_JUICE}:{st['heavy_juice']}, NonGreen:{st['non_green']}, Cons/Inj:{st['cons_or_inj']})"
             )
 
     save_json(TRACKER_FILE, tracked_bets)
@@ -3388,7 +3397,7 @@ def check_scores_and_grade_all_markets():
 
 if __name__ == "__main__":
     if "--grade-only" in sys.argv:
-        print(f"🏁 Running V17.4 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
+        print(f"🏁 Running V17.5 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
         check_scores_and_grade_all_markets()
         print("✅ Grading pass complete.")
         sys.exit(0)
@@ -3399,9 +3408,9 @@ if __name__ == "__main__":
         if not has_early:
             print("☀️ No matinee games tipping at/before 5:30 PM CST today — exiting cleanly (0 credits used).")
             sys.exit(0)
-        print(f"🌅 MATINEE SHIFT ACTIVE (V17.4: 90m 1Q [7/10, 4/5, 60% Szn, 5g Trade Cool] + Starter Warn + Builders, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
+        print(f"🌅 MATINEE SHIFT ACTIVE (V17.5: Green-Only 1Q + Calibrated 1H/1Q + -320 Builders, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
     else:
-        print(f"🤖 LIVE NBA EV BOT (V17.4: 2 BUILDERS + 90m 1Q [7/10, 4/5, 60% SZN, 5g TRADE COOL] + STARTER WARN + STAR REST, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
+        print(f"🤖 LIVE NBA EV BOT (V17.5: -320 BUILDERS + GREEN-ONLY 1Q [7/10, 4/5, 60% SZN, 5g TRADE COOL] + CALIBRATED 1H/1Q, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
 
     central_tz = pytz.timezone("America/Chicago")
     start_ts = time.time()

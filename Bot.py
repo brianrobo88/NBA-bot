@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pytz
 
 # ==========================================
-# 1. CREDENTIALS & V17.3 CONFIGURATION
+# 1. CREDENTIALS & V17.4 CONFIGURATION
 # ==========================================
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 DISCORD_WEBHOOK_URL_2 = os.getenv("DISCORD_WEBHOOK_URL_2", "").strip()
@@ -33,7 +33,7 @@ THE_ODDS_API_KEY = (
     else _env_odds_key
 )
 
-# Market Toggles (V17.3: Full-Season 60% Gate + Traded-Starter 5g Cooldown + Star Rest Note)
+# Market Toggles (V17.4: Full-Season 60% Gate + 5g Trade Cooldown + Star Rest + Starter Warning)
 SCAN_BUILDER_PARLAYS = True   # Active: 2 Daily Full-Slate Builder Parlays (9/10 + 60% Szn + Good Matchup)
 SCAN_FULL_GAME = False        # Paused: Full-Game Spreads & Totals
 SCAN_HALVES_QUARTERS = True   # Active: 1st Half & 1st Quarter Spreads & Totals (90m Window)
@@ -41,10 +41,11 @@ SCAN_PLAYER_PROPS = False     # Paused: Full-Game Single Player Props
 SCAN_PRA_AND_3PM = False      # Only applies when SCAN_PLAYER_PROPS = True
 SCAN_Q1_PLAYER_PROPS = True   # Active: Uncapped 1Q Starter Props (7/10 L10, 4/5 L5, 60% Szn, 90m Window)
 
-# V17.3 Season Gate, Trade Cooldown & Star-Rest Controls
-SEASON_START_DATE = "2026-10-20"  # Pulls full regular-season logs from opening night onward
-MIN_SEASON_HIT_RATE = 0.60        # Player must hit the posted line in >= 60% of season games
-TRADE_COOLDOWN_GAMES = 5          # Blocks ALL 1Q props for a team for 5 games after trading for a starter
+# Season Gate, Trade Cooldown, Starter Warning & Star-Rest Controls
+SEASON_START_DATE = "2026-10-20"       # Pulls full regular-season logs from opening night onward
+MIN_SEASON_HIT_RATE = 0.60             # Player must hit the posted line in >= 60% of season games
+TRADE_COOLDOWN_GAMES = 5               # Blocks ALL 1Q props for a team for 5 games after trading for a starter
+NORMAL_STARTER_TEAM_L10_MIN_PCT = 0.50 # V17.4: Warn if player hasn't started > 50% (6+/10) of team's L10 games
 # Optional instant override if breaking trade news hits before ESPN updates rosters:
 # Example: MANUAL_TRADED_STARTERS = {"Chicago Bulls": "2026-12-22"}
 MANUAL_TRADED_STARTERS = {}
@@ -123,7 +124,7 @@ MIN_STARTER_AVG_MINUTES = 22.0   # Verified starter threshold for 1Q props & Bui
 TRACKER_FILE = "tracked_all_markets.json"
 LIVE_STATS_CACHE_FILE = "live_nba_stats_cache.json"
 RECAP_POSTED_FILE = "daily_recaps_posted.json"
-CACHE_SCHEMA_VERSION = "v17_3_full_szn_trade_cooldown_rest"
+CACHE_SCHEMA_VERSION = "v17_4_szn_trade_rest_starter_warn"
 
 SCORE_CHECK_SECONDS = 300     # Checks ESPN scores every 5 mins (FREE)
 FANDUEL_SCAN_SECONDS = 1800   # Rescans every 30 mins (guarantees 2-3 passes inside 90-min window)
@@ -833,7 +834,6 @@ def _fetch_espn_scoreboard_day(args):
             return found
         sb_data = res.json()
         for ev in sb_data.get("events", []):
-            # Skip preseason (season.type == 1); keep regular season (2) & postseason (3)
             szn_type = ev.get("season", {}).get("type", 2)
             if szn_type not in (2, 3):
                 continue
@@ -884,7 +884,7 @@ def sync_live_nba_data():
             cached["traded_starter_cooldown"]
         )
 
-    print("🔄 Syncing V17.3 NBA Engine: Full-Season 1Q/FG Logs, Trade Cooldown Detection, Live Pace & DvP...")
+    print("🔄 Syncing V17.4 NBA Engine: Full-Season 1Q/FG Logs, Team L10 Starts, Trade Cooldown, Live Pace & DvP...")
 
     # 1. Layer Official ESPN Season Averages on top of Fallback Dictionary
     espn_season_stats = fetch_espn_season_averages()
@@ -919,6 +919,9 @@ def sync_live_nba_data():
             "RECENT_GAMES": 0,
             "LAST_10D_GAMES": 0,
             "IS_STARTER": False,
+            "TEAM_L10_STARTS": 0,
+            "TEAM_L10_GAMES": 0,
+            "NOT_NORMAL_STARTER": False,
             "FG_PTS_L10": [],
             "FG_REB_L10": [],
             "FG_AST_L10": [],
@@ -947,6 +950,9 @@ def sync_live_nba_data():
         p_data.setdefault("RECENT_GAMES", 0)
         p_data.setdefault("LAST_10D_GAMES", 0)
         p_data.setdefault("IS_STARTER", False)
+        p_data.setdefault("TEAM_L10_STARTS", 0)
+        p_data.setdefault("TEAM_L10_GAMES", 0)
+        p_data.setdefault("NOT_NORMAL_STARTER", False)
         for k in ["PTS", "REB", "AST", "3PM", "PRA"]:
             p_data.setdefault(f"SZN_{k}", p_data[k])
             p_data.setdefault(f"L10_{k}", p_data[k])
@@ -1004,11 +1010,12 @@ def sync_live_nba_data():
             if res_item is not None:
                 fetched_summaries.append(res_item)
 
-    # Sort strictly chronologically so [-10:], [-5:], [-1] (Bounce-Back) & trade stints are exact
+    # Sort strictly chronologically so [-10:], [-5:], [-1] (Bounce-Back), L10 team games & trades are exact
     fetched_summaries.sort(key=lambda x: (x[0], x[2]))
 
     player_logs = {}
     team_played_dates = {t: set() for t in team_db}
+    team_games_chron = {t: set() for t in team_db}
     team_game_logs = {
         t: {"off": [], "def": [], "home_off": [], "home_def": [], "away_off": [], "away_def": [], "pace": []}
         for t in team_db
@@ -1035,8 +1042,10 @@ def sync_live_nba_data():
 
             if h_t in team_played_dates:
                 team_played_dates[h_t].add(d_iso)
+                team_games_chron[h_t].add((d_iso, ev_id))
             if a_t in team_played_dates:
                 team_played_dates[a_t].add(d_iso)
+                team_games_chron[a_t].add((d_iso, ev_id))
 
             if days_ago <= 3:
                 if h_t in recent_days_played:
@@ -1156,7 +1165,7 @@ def sync_live_nba_data():
                         player_logs[norm_p]["PRA"].append(pts + reb + ast)
                         player_logs[norm_p]["MIN"].append(mins)
                         player_logs[norm_p]["STARTS"].append(1 if is_game_starter else 0)
-                        player_logs[norm_p]["GAME_TEAMS"].append((d_iso, t_name, is_game_starter, mins))
+                        player_logs[norm_p]["GAME_TEAMS"].append((d_iso, ev_id, t_name, is_game_starter, mins))
                         if days_ago <= 10:
                             player_logs[norm_p]["LAST_10D_GAMES"] += 1
                         player_logs[norm_p]["TEAM"] = t_name
@@ -1211,7 +1220,13 @@ def sync_live_nba_data():
             "tag": "/".join(tags) if tags else ""
         }
 
-    # 3. Compile Player Season + L10 + L5 Stats & Detect Mid-Season Traded Starters
+    # Exact last 10 completed event IDs for every NBA team
+    team_last10_ev_map = {
+        t_name: {ev for _, ev in sorted(ev_set)[-10:]}
+        for t_name, ev_set in team_games_chron.items()
+    }
+
+    # 3. Compile Player Season + L10 + L5 Stats, Team L10 Start Rate & Mid-Season Traded Starters
     traded_starter_cooldown = {}
 
     for norm_p, logs in player_logs.items():
@@ -1268,15 +1283,14 @@ def sync_live_nba_data():
             # Detect mid-season traded starter (played for Team A, now on Team B)
             g_teams = logs.get("GAME_TEAMS", [])
             if g_teams:
-                latest_box_team = g_teams[-1][1]
+                latest_box_team = g_teams[-1][2]
                 espn_curr_team = espn_season_stats.get(norm_p, {}).get("TEAM", "")
                 disp_name = logs.get("NAME") or norm_p.title()
 
-                # Case A: Already debuted for new team after playing for another team this season
                 stint_start_date = g_teams[-1][0]
                 stint_starts = 0
                 had_prior_team = False
-                for d_g, t_g, st_g, _ in reversed(g_teams):
+                for d_g, ev_g, t_g, st_g, _ in reversed(g_teams):
                     if t_g == latest_box_team:
                         stint_start_date = d_g
                         if st_g:
@@ -1296,7 +1310,6 @@ def sync_live_nba_data():
                                 f"{disp_name} ({games_since}/{TRADE_COOLDOWN_GAMES}g)"
                             )
 
-                # Case B: Traded starter updated on ESPN roster before debuting for new team
                 if (
                     espn_curr_team in team_played_dates
                     and espn_curr_team != latest_box_team
@@ -1307,9 +1320,19 @@ def sync_live_nba_data():
                     )
 
             pos_val = player_db.get(norm_p, {}).get("POS", logs.get("POS", "G"))
-            # Use live ESPN team if updated post-trade, else latest boxscore team
             live_team = espn_season_stats.get(norm_p, {}).get("TEAM", "")
             resolved_team = live_team if live_team in TEAM_ABBR else logs["TEAM"]
+
+            # V17.4: Check whether player started strictly > 50% of their team's last 10 games
+            team_l10_evs = team_last10_ev_map.get(resolved_team, set())
+            team_l10_n = len(team_l10_evs)
+            team_l10_starts = sum(
+                1 for _, ev_g, t_g, st_g, _ in g_teams
+                if t_g == resolved_team and ev_g in team_l10_evs and st_g
+            )
+            not_normal_starter = bool(
+                team_l10_n > 0 and (team_l10_starts / float(team_l10_n)) <= NORMAL_STARTER_TEAM_L10_MIN_PCT
+            )
 
             player_db[norm_p] = {
                 "NAME": logs.get("NAME") or norm_p.title(),
@@ -1339,6 +1362,9 @@ def sync_live_nba_data():
                 "RECENT_GAMES": games_count,
                 "LAST_10D_GAMES": logs["LAST_10D_GAMES"],
                 "IS_STARTER": is_normal_starter,
+                "TEAM_L10_STARTS": team_l10_starts,
+                "TEAM_L10_GAMES": team_l10_n,
+                "NOT_NORMAL_STARTER": not_normal_starter,
                 "FG_PTS_L10": logs["PTS"][-10:],
                 "FG_REB_L10": logs["REB"][-10:],
                 "FG_AST_L10": logs["AST"][-10:],
@@ -1488,7 +1514,7 @@ def fetch_injured_players():
     prop_excluded = set()
     confirmed_out = set()
     questionable_gtd = set()
-    rested_players_info = {}  # norm_p -> {"name": disp, "status": clean_status, "team": team_name}
+    rested_players_info = {}
 
     rest_pattern = re.compile(
         r"\b(rest|resting|rested|load management|injury management|injury maintenance)\b",
@@ -1602,6 +1628,19 @@ def format_game_rest_note(home, away, rested_stars_by_team, inline=False):
     if inline:
         return f"  •  💤 **Rest:** {joined}"
     return f"\n💤 **Star Rested:** {joined}"
+
+def format_non_starter_warning(p_info, p_team, inline=False):
+    """Returns a warning label if the player has not started > 50% of their team's last 10 games."""
+    if not p_info.get("NOT_NORMAL_STARTER", False):
+        return ""
+    starts = int(p_info.get("TEAM_L10_STARTS", 0))
+    games = int(p_info.get("TEAM_L10_GAMES", 0))
+    if games <= 0:
+        return ""
+    t_ab = get_abbr(p_team)
+    if inline:
+        return f"  •  ⚠️ **Not Reg. Starter** *({starts}/{games} {t_ab} L{games})*"
+    return f"\n⚠️ **Not Regular Starter:** Started {starts}/{games} of {t_ab}'s L{games} games"
 
 def calc_team_injury_deduction(team_name, player_db, confirmed_out, questionable_gtd):
     """Deducts projected team points for Out (100%) & Questionable/GTD (55%) scorers."""
@@ -1760,7 +1799,7 @@ def patch_discord_messages(bet, new_content):
     return any_patched
 
 def render_builder_text(bet):
-    """Renders a Builder Parlay card with live leg statuses, season hit rate, bounce-back & rest notes."""
+    """Renders a Builder Parlay card with live leg statuses, season hit rate, bounce-back, starter & rest notes."""
     b_num = bet.get("builder_num", 1)
     p_type = bet.get("parlay_type", "Cross-Game")
     legs = bet.get("legs", [])
@@ -1787,10 +1826,11 @@ def render_builder_text(bet):
         bb_str = ""
         if leg.get("missed_last") and leg.get("last_val") is not None:
             bb_str = f"  •  🔄 **Bounce-Back** *(Last: {format_stat_val(leg['last_val'])})*"
+        starter_warn_str = leg.get("starter_warn_inline", "")
         rest_str = leg.get("rest_inline", "")
         lines.append(
             f"{l_icon} **{leg['player']} — {leg['pick_dir']} {leg['line']} {leg['stat']}** `({int(leg['juice']):+d})`{act_str}\n"
-            f"   🎯 **{leg['hits']}/10{szn_str}** *(Avg: {leg['fg_avg']:.1f})*{bb_str}  •  🟢 vs {leg['opp_ab']} Def: **#{leg['opp_def_rk']}** *({leg['pos']}: #{leg['emp_pos_rk']})*  •  🏀 {leg['matchup']} *({leg['time_short']})*{rest_str}"
+            f"   🎯 **{leg['hits']}/10{szn_str}** *(Avg: {leg['fg_avg']:.1f})*{bb_str}  •  🟢 vs {leg['opp_ab']} Def: **#{leg['opp_def_rk']}** *({leg['pos']}: #{leg['emp_pos_rk']})*  •  🏀 {leg['matchup']} *({leg['time_short']})*{starter_warn_str}{rest_str}"
         )
     lines.append(DIVIDER)
     return "\n".join(lines)
@@ -1870,7 +1910,7 @@ def scan_daily_builder_parlays():
     Full-Slate Builder Sweep:
     - Sweeps ALL remaining games on today's slate (independent of the 90-min 1Q window).
     - Posts up to 2 non-overlapping 2–4 leg builders (>= -110 odds, >= 9/10 L10, >= 60% Szn, green matchup).
-    - Notes any rested star in the game and tags bounce-back legs.
+    - Flags non-regular starters (<= 50% of team's L10), rested stars, and bounce-back legs.
     """
     global _LAST_BUILDER_SWEEP_TS
 
@@ -2048,6 +2088,7 @@ def scan_daily_builder_parlays():
 
                     last_val = fg_logs[-1]
                     missed_last = (last_val <= line) if side == "Over" else (last_val >= line)
+                    starter_warn_inline = format_non_starter_warning(p_info, p_team, inline=True)
 
                     matchup_strength = blended_def_rk if side == "Over" else (31 - blended_def_rk)
                     cushion = (fg_avg - line) if side == "Over" else (line - fg_avg)
@@ -2074,6 +2115,10 @@ def scan_daily_builder_parlays():
                         "fg_avg": round(fg_avg, 1),
                         "missed_last": bool(missed_last),
                         "last_val": last_val,
+                        "not_normal_starter": bool(p_info.get("NOT_NORMAL_STARTER", False)),
+                        "team_l10_starts": int(p_info.get("TEAM_L10_STARTS", 0)),
+                        "team_l10_games": int(p_info.get("TEAM_L10_GAMES", 0)),
+                        "starter_warn_inline": starter_warn_inline,
                         "rest_inline": rest_inline,
                         "opp_ab": opp_ab_str,
                         "opp_def_rk": opp_def_rk,
@@ -2146,7 +2191,7 @@ def scan_daily_builder_parlays():
 
     book_counts = ", ".join(f"{BOOK_LABELS.get(bk, bk)}:{len(best_legs_by_book[bk])}" for bk in BUILDER_BOOK_PRIORITY)
     print(
-        f"🧩 V17.3 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
+        f"🧩 V17.4 Builder Sweep ({today_ct_str}): Swept {games_swept} game(s) | "
         f"9/10+60%Szn Green Legs [{book_counts}] | Posted {builders_posted_now} new "
         f"({len(existing_builders_today) + builders_posted_now}/{MAX_BUILDERS_PER_DAY} today) | "
         f"Credits Remaining: {last_credits_rem}"
@@ -2303,7 +2348,7 @@ def scan_all_fanduel_markets():
 
         fg_spread_abs = abs(stat_model_margin)
 
-        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.3) ---
+        # --- A. FULL-GAME TOTALS & SPREADS (PAUSED IN V17.4) ---
         if SCAN_FULL_GAME:
             for m in fd_markets:
                 if m["key"] == "totals":
@@ -2412,7 +2457,7 @@ def scan_all_fanduel_markets():
                                     tracked_bets.append({"bet_key": bet_key, "message_id": msg_ids.get("primary"), "message_ids": msg_ids, "away": away, "home": home, "market": "FG_SPREAD", "pick_team": pick_team, "line": pick_line, "juice": juice, "units": units, "base_text": base_text, "status": "PENDING"})
                                     already_posted.add(bet_key)
 
-        # --- B. DEEP SCAN: 1Q STARTER PROPS (7/10, 4/5, 60% SZN, 5g TRADE COOLDOWN) & 1H/1Q TOTALS ---
+        # --- B. DEEP SCAN: 1Q STARTER PROPS (7/10, 4/5, 60% SZN, 5g TRADE COOLDOWN, STARTER WARN) & 1H/1Q TOTALS ---
         if (SCAN_HALVES_QUARTERS or SCAN_PLAYER_PROPS or SCAN_Q1_PLAYER_PROPS) and (deep_scans_done < MAX_DEEP_SCAN_GAMES_PER_RUN):
             extra_markets = []
             if SCAN_HALVES_QUARTERS:
@@ -2502,7 +2547,7 @@ def scan_all_fanduel_markets():
                         if p_team not in [home, away]:
                             continue
 
-                        # V17.3 Trade Cooldown: Skip ALL 1Q props for teams < 5 games after trading for a starter
+                        # Trade Cooldown: Skip ALL 1Q props for teams < 5 games after trading for a starter
                         if p_team in traded_starter_cooldown:
                             q1_filter_stats[stat_code]["trade_cooldown"] += 1
                             continue
@@ -2541,7 +2586,6 @@ def scan_all_fanduel_markets():
                         saw_non_red = False
 
                         for (b_key, line), sides in entry["offers"].items():
-                            # Evaluate Over
                             if "Over" in sides:
                                 over_hits = sum(1 for v in q1_logs if v > line)
                                 over_l5_hits = sum(1 for v in q1_l5 if v > line)
@@ -2564,7 +2608,6 @@ def scan_all_fanduel_markets():
                                                         is_fd = 1 if b_key == "fanduel" else 0
                                                         qualifying_q1.append((is_fd, over_hits, over_l5_hits, over_szn_hits, juice, b_key, line, "Over", dot, mkt_prob))
 
-                            # Evaluate Under
                             if "Under" in sides:
                                 under_hits = sum(1 for v in q1_logs if v < line)
                                 under_l5_hits = sum(1 for v in q1_l5 if v < line)
@@ -2614,6 +2657,7 @@ def scan_all_fanduel_markets():
                         last_q1_val = q1_logs[-1]
                         missed_last = (last_q1_val <= line) if pick_dir == "Over" else (last_q1_val >= line)
                         bb_tag = f"  •  🔄 **Bounce-Back** *(Last: {format_stat_val(last_q1_val)})*" if missed_last else ""
+                        starter_warn_line = format_non_starter_warning(p_info, p_team, inline=False)
 
                         units = FLAT_BET_UNITS
                         usage_tag = " ⚡+Usage" if (usage_boost_mult >= 1.03 and pick_dir == "Over") else ""
@@ -2622,7 +2666,7 @@ def scan_all_fanduel_markets():
                         base_text = (
                             f"**{p_name} — 1Q {pick_dir} {line} {stat_code}** `({juice:+d}{book_tag})`\n"
                             f"🎯 **L{n_games}: {hits}/{n_games} ({hit_rate*100:.0f}%) • L5: {l5_hits}/5 • Szn: {szn_hits}/{szn_n} ({szn_rate*100:.0f}%)**  •  📊 1Q Avg: **{q1_avg:.1f}**{bb_tag}\n"
-                            f"{dot} vs {opp_ab_str} Def: **#{opp_def_rk}** *({p_pos}: #{emp_pos_rk})*{usage_tag}  •  🏀 {a_ab}@{h_ab} *({time_short})*{rest_line}\n"
+                            f"{dot} vs {opp_ab_str} Def: **#{opp_def_rk}** *({p_pos}: #{emp_pos_rk})*{usage_tag}  •  🏀 {a_ab}@{h_ab} *({time_short})*{starter_warn_line}{rest_line}\n"
                             f"{DIVIDER}"
                         )
                         payload = {
@@ -2640,6 +2684,9 @@ def scan_all_fanduel_markets():
                             "szn_n": szn_n,
                             "missed_last": bool(missed_last),
                             "last_val": last_q1_val,
+                            "not_normal_starter": bool(p_info.get("NOT_NORMAL_STARTER", False)),
+                            "team_l10_starts": int(p_info.get("TEAM_L10_STARTS", 0)),
+                            "team_l10_games": int(p_info.get("TEAM_L10_GAMES", 0)),
                             "juice": juice,
                             "units": units,
                             "dot": dot,
@@ -2661,7 +2708,7 @@ def scan_all_fanduel_markets():
                             posted_players_today.add((today_ct_str, norm_p))
                             q1_filter_stats[best_stat]["posted"] += 1
 
-                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.3) ---
+                # --- B2. PERIOD TOTALS / SPREADS & FULL-GAME PROPS (FG PROPS PAUSED IN V17.4) ---
                 for m in fd_ev_markets:
                     m_key = m["key"]
 
@@ -2931,10 +2978,11 @@ def scan_all_fanduel_markets():
                                 ev_pct = edge * 100.0
                                 units = FLAT_BET_UNITS
                                 usage_tag = " ⚡+Usage" if (usage_boost_mult >= 1.03 and pick_dir == "Over") else ""
+                                starter_warn_line = format_non_starter_warning(p_info, p_team, inline=False)
                                 base_text = (
                                     f"**{p_name} — {pick_dir} {line} {stat_code}** `({juice:+d})`\n"
                                     f"🔥 **+{ev_pct:.1f}% EV**  •  📊 Szn: **{szn_avg:.1f}** *(L10: {l10_avg:.1f} | Proj: {lambda_proj:.1f})*\n"
-                                    f"{dot} vs {opp_ab_str} Def: **#{opp_def_rk}** *({p_pos}: #{emp_pos_rk})*{usage_tag}  •  🏀 {a_ab}@{h_ab} *({time_short})*{rest_line}\n"
+                                    f"{dot} vs {opp_ab_str} Def: **#{opp_def_rk}** *({p_pos}: #{emp_pos_rk})*{usage_tag}  •  🏀 {a_ab}@{h_ab} *({time_short})*{starter_warn_line}{rest_line}\n"
                                     f"{DIVIDER}"
                                 )
                                 payload = {
@@ -2947,6 +2995,9 @@ def scan_all_fanduel_markets():
                                     "stat": stat_code,
                                     "line": line,
                                     "pick_dir": pick_dir,
+                                    "not_normal_starter": bool(p_info.get("NOT_NORMAL_STARTER", False)),
+                                    "team_l10_starts": int(p_info.get("TEAM_L10_STARTS", 0)),
+                                    "team_l10_games": int(p_info.get("TEAM_L10_GAMES", 0)),
                                     "juice": juice,
                                     "units": units,
                                     "dot": dot,
@@ -2994,7 +3045,7 @@ def scan_all_fanduel_markets():
                 posted_fg_teams_today.add((today_ct_str, p_team))
 
     print(
-        f"📊 V17.3 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
+        f"📊 V17.4 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
         f"Scanned {games_in_window} game(s) | Webhooks: {len(DISCORD_WEBHOOKS)} | Credits Remaining: {last_credits_rem}"
     )
     if games_in_window > 0:
@@ -3337,7 +3388,7 @@ def check_scores_and_grade_all_markets():
 
 if __name__ == "__main__":
     if "--grade-only" in sys.argv:
-        print(f"🏁 Running V17.3 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
+        print(f"🏁 Running V17.4 Overnight Grading & Daily Recap Check (Webhooks: {len(DISCORD_WEBHOOKS)})...")
         check_scores_and_grade_all_markets()
         print("✅ Grading pass complete.")
         sys.exit(0)
@@ -3348,9 +3399,9 @@ if __name__ == "__main__":
         if not has_early:
             print("☀️ No matinee games tipping at/before 5:30 PM CST today — exiting cleanly (0 credits used).")
             sys.exit(0)
-        print(f"🌅 MATINEE SHIFT ACTIVE (V17.3: 90m 1Q [7/10, 4/5, 60% Szn, 5g Trade Cool] + Builders, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
+        print(f"🌅 MATINEE SHIFT ACTIVE (V17.4: 90m 1Q [7/10, 4/5, 60% Szn, 5g Trade Cool] + Starter Warn + Builders, Webhooks: {len(DISCORD_WEBHOOKS)})! Early games: {', '.join(early_list)}")
     else:
-        print(f"🤖 LIVE NBA EV BOT (V17.3: 2 BUILDERS + 90m 1Q [7/10, 4/5, 60% SZN, 5g TRADE COOL] + STAR REST NOTE, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
+        print(f"🤖 LIVE NBA EV BOT (V17.4: 2 BUILDERS + 90m 1Q [7/10, 4/5, 60% SZN, 5g TRADE COOL] + STARTER WARN + STAR REST, Webhooks: {len(DISCORD_WEBHOOKS)}) IS LIVE!")
 
     central_tz = pytz.timezone("America/Chicago")
     start_ts = time.time()

@@ -7846,8 +7846,8 @@
         "emp_pos_rk": 28,
         "matchup_strength": 22,
         "cushion_ratio": 0.476,
-        "status": "PENDING",
-        "actual": null
+        "status": "LOSS",
+        "actual": 16.0
       },
       {
         "player": "Coby White",
@@ -7877,13 +7877,14 @@
         "actual": 18.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #2 \u2014 Cross-Game (3 Legs)** `(+112 \u2022 FD)`\n\u2705 **Kel'el Ware \u2014 Over 7.5 REB** `(-280)` *(Act: 10)*\n   \ud83c\udfaf **9/10** *(Avg: 9.6)*  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 6)*  \u2022  \ud83d\udfe2 vs SAS Def: **#21** *(C: #25)*  \u2022  \ud83c\udfc0 MIL@SAS *(7:10pm)*\n\u25ab\ufe0f **Austin Reaves \u2014 Over 18.5 PTS** `(-400)`\n   \ud83c\udfaf **9/10** *(Avg: 27.3)*  \u2022  \ud83d\udfe2 vs IND Def: **#16** *(G: #28)*  \u2022  \ud83c\udfc0 IND@LAL *(9:10pm)*\n\u2705 **Coby White \u2014 Over 15.5 PTS** `(-400)` *(Act: 18)*\n   \ud83c\udfaf **9/10** *(Avg: 23.4)*  \u2022  \ud83d\udfe2 vs PHI Def: **#20** *(G: #22)*  \u2022  \ud83c\udfc0 PHI@CHA *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #2 \u2014 Cross-Game (3 Legs)** `(+112 \u2022 FD)`\n\u2705 **Kel'el Ware \u2014 Over 7.5 REB** `(-280)` *(Act: 10)*\n   \ud83c\udfaf **9/10** *(Avg: 9.6)*  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 6)*  \u2022  \ud83d\udfe2 vs SAS Def: **#21** *(C: #25)*  \u2022  \ud83c\udfc0 MIL@SAS *(7:10pm)*\n\u274c **Austin Reaves \u2014 Over 18.5 PTS** `(-400)` *(Act: 16)*\n   \ud83c\udfaf **9/10** *(Avg: 27.3)*  \u2022  \ud83d\udfe2 vs IND Def: **#16** *(G: #28)*  \u2022  \ud83c\udfc0 IND@LAL *(9:10pm)*\n\u2705 **Coby White \u2014 Over 15.5 PTS** `(-400)` *(Act: 18)*\n   \ud83c\udfaf **9/10** *(Avg: 23.4)*  \u2022  \ud83d\udfe2 vs PHI Def: **#20** *(G: #22)*  \u2022  \ud83c\udfc0 PHI@CHA *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1584716394828795956",
     "message_ids": {
       "primary": "1584716394828795956",
       "secondary": "1584716395705532417"
-    }
+    },
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-12-21_New York Knicks_vs_Cleveland Cavaliers_james harden_Q1_AST",

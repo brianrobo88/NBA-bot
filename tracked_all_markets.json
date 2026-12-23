@@ -8181,5 +8181,41 @@
       "secondary": "1584761862468407377"
     },
     "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-22_Detroit Pistons_vs_Oklahoma City Thunder_totals_q1",
+    "away": "Detroit Pistons",
+    "home": "Oklahoma City Thunder",
+    "market": "TOTALS_Q1",
+    "line": 56.5,
+    "pick_dir": "Under",
+    "juice": -115,
+    "units": 1.0,
+    "base_text": "**DET @ OKC \u2014 1Q Under 56.5** `(-115)`\n\ud83d\udd25 **+7.5% EV**  \u2022  \ud83d\udcca Proj: **53.5** *(Mkt: 55.9)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 7:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1585085095373570163",
+    "message_ids": {
+      "primary": "1585085095373570163",
+      "secondary": "1585085101564497922"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-22_Dallas Mavericks_vs_Golden State Warriors_totals_h1",
+    "away": "Dallas Mavericks",
+    "home": "Golden State Warriors",
+    "market": "TOTALS_H1",
+    "line": 113.5,
+    "pick_dir": "Under",
+    "juice": -106,
+    "units": 1.0,
+    "base_text": "**DAL @ GSW \u2014 1H Under 113.5** `(-106)`\n\ud83d\udd25 **+7.3% EV**  \u2022  \ud83d\udcca Proj: **109.9** *(Mkt: 113.6)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 9:40pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1585122910568317030",
+    "message_ids": {
+      "primary": "1585122910568317030",
+      "secondary": "1585122911554109531"
+    },
+    "result": "LOSS"
   }
 ]

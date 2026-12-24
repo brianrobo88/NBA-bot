@@ -8259,8 +8259,8 @@
         "emp_pos_rk": 18,
         "matchup_strength": 22,
         "cushion_ratio": 0.436,
-        "status": "PENDING",
-        "actual": null
+        "status": "LOSS",
+        "actual": 2.0
       },
       {
         "player": "Sam Merrill",
@@ -8297,13 +8297,14 @@
         "actual": 3.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(-110 \u2022 HR)`\n\u25ab\ufe0f **Darius Garland \u2014 Over 5.5 AST** `(-275)`\n   \ud83c\udfaf **10/10 \u2022 Szn: 21/27 (78%)** *(Avg: 7.9)*  \u2022  \ud83d\udfe2 vs GSW Def: **#27** *(G: #18)*  \u2022  \ud83c\udfc0 GSW@LAC *(9:40pm)*  \u2022  \ud83d\udca4 **Rest:** Stephen Curry (GSW - GTD)\n\u2705 **Sam Merrill \u2014 Over 1.5 AST** `(-250)` *(Act: 3)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 18/24 (75%)** *(Avg: 2.8)*  \u2022  \ud83d\udfe2 vs WAS Def: **#30** *(G: #25)*  \u2022  \ud83c\udfc0 CLE@WAS *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(-110 \u2022 HR)`\n\u274c **Darius Garland \u2014 Over 5.5 AST** `(-275)` *(Act: 2)*\n   \ud83c\udfaf **10/10 \u2022 Szn: 21/27 (78%)** *(Avg: 7.9)*  \u2022  \ud83d\udfe2 vs GSW Def: **#27** *(G: #18)*  \u2022  \ud83c\udfc0 GSW@LAC *(9:40pm)*  \u2022  \ud83d\udca4 **Rest:** Stephen Curry (GSW - GTD)\n\u2705 **Sam Merrill \u2014 Over 1.5 AST** `(-250)` *(Act: 3)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 18/24 (75%)** *(Avg: 2.8)*  \u2022  \ud83d\udfe2 vs WAS Def: **#30** *(G: #25)*  \u2022  \ud83c\udfc0 CLE@WAS *(6:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1585448837219229741",
     "message_ids": {
       "primary": "1585448837219229741",
       "secondary": "1585448838708334603"
-    }
+    },
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-12-23_Detroit Pistons_vs_Atlanta Hawks_duncan robinson_Q1_AST",
@@ -8488,11 +8489,106 @@
     "juice": -108,
     "units": 1.0,
     "base_text": "**DAL @ SAC \u2014 1Q Under 58.5** `(-108)`\n\ud83d\udd25 **+9.0% EV**  \u2022  \ud83d\udcca Proj: **55.3** *(Mkt: 58.7)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 9:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1585479156198805597",
     "message_ids": {
       "primary": "1585479156198805597",
       "secondary": "1585479157054443541"
-    }
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-23_Denver Nuggets_vs_Los Angeles Lakers_luka doncic_Q1_PTS_LAB",
+    "channel": "lab",
+    "away": "Denver Nuggets",
+    "home": "Los Angeles Lakers",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Luka Doncic",
+    "player_team": "Los Angeles Lakers",
+    "stat": "PTS",
+    "line": 10.5,
+    "pick_dir": "Over",
+    "l5_hits": 4,
+    "szn_hits": 17,
+    "szn_n": 24,
+    "missed_last": false,
+    "last_val": 15.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 7,
+    "team_l10_games": 10,
+    "juice": -125,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "fanduel",
+    "base_text": "\ud83e\uddea **[LAB]** **Luka Doncic \u2014 1Q Over 10.5 PTS** `(-125)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 4/5 \u2022 Szn: 17/24 (71%)**  \u2022  \ud83d\udcca 1Q Avg: **14.2**\n\ud83d\udfe1 vs DEN Def: **#24** *(G: #13)*  \u2022  \ud83c\udfc0 DEN@LAL *(9:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1585486347534078146",
+    "message_ids": {
+      "lab": "1585486347534078146"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-23_Denver Nuggets_vs_Los Angeles Lakers_jake laravia_Q1_PTS",
+    "channel": "live",
+    "away": "Denver Nuggets",
+    "home": "Los Angeles Lakers",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Jake LaRavia",
+    "player_team": "Los Angeles Lakers",
+    "stat": "PTS",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "l5_hits": 5,
+    "szn_hits": 19,
+    "szn_n": 27,
+    "missed_last": false,
+    "last_val": 5.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 10,
+    "team_l10_games": 10,
+    "juice": -130,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "**Jake LaRavia \u2014 1Q Over 1.5 PTS** `(-130)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 5/5 \u2022 Szn: 19/27 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **2.7**\n\ud83d\udfe2 vs DEN Def: **#24** *(F: #24)*  \u2022  \ud83c\udfc0 DEN@LAL *(9:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1585493910090944563",
+    "message_ids": {
+      "primary": "1585493910090944563",
+      "secondary": "1585493912456265863"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-23_Denver Nuggets_vs_Los Angeles Lakers_jake laravia_Q1_PTS_LAB",
+    "channel": "lab",
+    "away": "Denver Nuggets",
+    "home": "Los Angeles Lakers",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Jake LaRavia",
+    "player_team": "Los Angeles Lakers",
+    "stat": "PTS",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "l5_hits": 5,
+    "szn_hits": 19,
+    "szn_n": 27,
+    "missed_last": false,
+    "last_val": 5.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 10,
+    "team_l10_games": 10,
+    "juice": -130,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "\ud83e\uddea **[LAB]** **Jake LaRavia \u2014 1Q Over 1.5 PTS** `(-130)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 5/5 \u2022 Szn: 19/27 (70%)**  \u2022  \ud83d\udcca 1Q Avg: **2.7**\n\ud83d\udfe2 vs DEN Def: **#24** *(F: #24)*  \u2022  \ud83c\udfc0 DEN@LAL *(9:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1585493919142117530",
+    "message_ids": {
+      "lab": "1585493919142117530"
+    },
+    "result": "LOSS"
   }
 ]

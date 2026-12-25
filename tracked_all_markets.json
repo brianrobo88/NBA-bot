@@ -8667,12 +8667,12 @@
         "emp_pos_rk": 27,
         "matchup_strength": 22,
         "cushion_ratio": 0.238,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 13.0
       }
     ],
     "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(-108 \u2022 FD)`\n\u25ab\ufe0f **Derrick Jones Jr. \u2014 Over 5.5 PTS** `(-290)`\n   \ud83c\udfaf **10/10 \u2022 Szn: 24/27 (89%)** *(Avg: 12.6)*  \u2022  \ud83d\udfe2 vs GSW Def: **#26** *(F: #29)*  \u2022  \ud83c\udfc0 DEN@GSW *(9:30pm)*  \u2022  \u26a0\ufe0f **Not Reg. Starter** *(0/10 DEN L10)*\n\u25ab\ufe0f **Victor Wembanyama \u2014 Over 10.5 REB** `(-230)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 22/30 (73%)** *(Avg: 13.0)*  \u2022  \ud83d\udfe2 vs NYK Def: **#16** *(F: #27)*  \u2022  \ud83c\udfc0 SAS@NYK *(11:00am)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(-108 \u2022 FD)`\n\u25ab\ufe0f **Derrick Jones Jr. \u2014 Over 5.5 PTS** `(-290)`\n   \ud83c\udfaf **10/10 \u2022 Szn: 24/27 (89%)** *(Avg: 12.6)*  \u2022  \ud83d\udfe2 vs GSW Def: **#26** *(F: #29)*  \u2022  \ud83c\udfc0 DEN@GSW *(9:30pm)*  \u2022  \u26a0\ufe0f **Not Reg. Starter** *(0/10 DEN L10)*\n\u2705 **Victor Wembanyama \u2014 Over 10.5 REB** `(-230)` *(Act: 13)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 22/30 (73%)** *(Avg: 13.0)*  \u2022  \ud83d\udfe2 vs NYK Def: **#16** *(F: #27)*  \u2022  \ud83c\udfc0 SAS@NYK *(11:00am)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1586057109361926175",
     "message_ids": {
       "primary": "1586057109361926175"
@@ -8797,6 +8797,54 @@
     "message_id": "1586057111899607105",
     "message_ids": {
       "primary": "1586057111899607105"
+    }
+  },
+  {
+    "bet_key": "2026-12-25_Miami Heat_vs_Boston Celtics_jayson tatum_Q1_REB_LAB",
+    "channel": "lab",
+    "away": "Miami Heat",
+    "home": "Boston Celtics",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Jayson Tatum",
+    "player_team": "Boston Celtics",
+    "stat": "REB",
+    "line": 2.5,
+    "pick_dir": "Over",
+    "l5_hits": 3,
+    "szn_hits": 21,
+    "szn_n": 28,
+    "missed_last": false,
+    "last_val": 4.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 9,
+    "team_l10_games": 10,
+    "juice": -110,
+    "units": 1.0,
+    "dot": "\ud83d\udfe1",
+    "book": "hardrockbet",
+    "base_text": "\ud83e\uddea **[LAB]** **Jayson Tatum \u2014 1Q Over 2.5 REB** `(-110 \u2022 HR)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 3/5 \u2022 Szn: 21/28 (75%)**  \u2022  \ud83d\udcca 1Q Avg: **3.4**\n\ud83d\udfe1 vs MIA Def: **#21** *(F: #13)*  \u2022  \ud83c\udfc0 MIA@BOS *(1:30pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1586082148727652535",
+    "message_ids": {
+      "lab": "1586082148727652535"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-25_Philadelphia 76ers_vs_Los Angeles Lakers_totals_h1",
+    "channel": "live",
+    "away": "Philadelphia 76ers",
+    "home": "Los Angeles Lakers",
+    "market": "TOTALS_H1",
+    "line": 113.5,
+    "pick_dir": "Under",
+    "juice": -104,
+    "units": 1.0,
+    "base_text": "**PHI @ LAL \u2014 1H Under 113.5** `(-104)`\n\ud83d\udd25 **+8.0% EV**  \u2022  \ud83d\udcca Proj: **109.8** *(Mkt: 113.8)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 4:00pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "PENDING",
+    "message_id": "1586119940325507205",
+    "message_ids": {
+      "primary": "1586119940325507205"
     }
   }
 ]

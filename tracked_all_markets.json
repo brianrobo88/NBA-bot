@@ -8720,8 +8720,8 @@
         "emp_pos_rk": 29,
         "matchup_strength": 27,
         "cushion_ratio": 0.426,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 20.0
       },
       {
         "player": "Nikola Jokic",
@@ -8793,7 +8793,7 @@
       }
     ],
     "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #2 \u2014 SGP+ (3 Legs)** `(+147 \u2022 DK)`\n\u25ab\ufe0f **Derrick White \u2014 Over 11.5 PTS** `(-252)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 21/29 (72%)** *(Avg: 16.4)*  \u2022  \ud83d\udfe2 vs MIA Def: **#25** *(G: #29)*  \u2022  \ud83c\udfc0 MIA@BOS *(1:30pm)*\n\u25ab\ufe0f **Nikola Jokic \u2014 Over 0.5 3PM** `(-309)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 24/28 (86%)** *(Avg: 1.4)*  \u2022  \ud83d\udfe2 vs GSW Def: **#26** *(C: #26)*  \u2022  \ud83c\udfc0 DEN@GSW *(9:30pm)*\n\u25ab\ufe0f **Brandin Podziemski \u2014 Over 1.5 3PM** `(-299)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 24/28 (86%)** *(Avg: 3.3)*  \u2022  \ud83d\udfe2 vs DEN Def: **#23** *(G: #25)*  \u2022  \ud83c\udfc0 DEN@GSW *(9:30pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #2 \u2014 SGP+ (3 Legs)** `(+147 \u2022 DK)`\n\u2705 **Derrick White \u2014 Over 11.5 PTS** `(-252)` *(Act: 20)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 21/29 (72%)** *(Avg: 16.4)*  \u2022  \ud83d\udfe2 vs MIA Def: **#25** *(G: #29)*  \u2022  \ud83c\udfc0 MIA@BOS *(1:30pm)*\n\u25ab\ufe0f **Nikola Jokic \u2014 Over 0.5 3PM** `(-309)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 24/28 (86%)** *(Avg: 1.4)*  \u2022  \ud83d\udfe2 vs GSW Def: **#26** *(C: #26)*  \u2022  \ud83c\udfc0 DEN@GSW *(9:30pm)*\n\u25ab\ufe0f **Brandin Podziemski \u2014 Over 1.5 3PM** `(-299)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 24/28 (86%)** *(Avg: 3.3)*  \u2022  \ud83d\udfe2 vs DEN Def: **#23** *(G: #25)*  \u2022  \ud83c\udfc0 DEN@GSW *(9:30pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1586057111899607105",
     "message_ids": {
       "primary": "1586057111899607105"
@@ -8841,10 +8841,11 @@
     "juice": -104,
     "units": 1.0,
     "base_text": "**PHI @ LAL \u2014 1H Under 113.5** `(-104)`\n\ud83d\udd25 **+8.0% EV**  \u2022  \ud83d\udcca Proj: **109.8** *(Mkt: 113.8)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 4:00pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1586119940325507205",
     "message_ids": {
       "primary": "1586119940325507205"
-    }
+    },
+    "result": "LOSS"
   }
 ]

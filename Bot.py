@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 import pytz
 
 # ==========================================
-# 1. CREDENTIALS & V17.7 CONFIGURATION
+# 1. CREDENTIALS & V17.8 CONFIGURATION
 # ==========================================
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 DISCORD_WEBHOOK_URL_2 = os.getenv("DISCORD_WEBHOOK_URL_2", "").strip()
@@ -40,28 +40,28 @@ THE_ODDS_API_KEY = (
     else _env_odds_key
 )
 
-# Market Toggles (V17.7: Live V17.6 + Separate 1Q Testing Lab Channel)
+# Market Toggles (V17.8: Live V17.6 + 65%-Szn Testing Lab + 105m Window + 404 Recap Fix + Audits)
 SCAN_BUILDER_PARLAYS = True   # Live: 2 Daily Full-Slate Builder Parlays (unchanged)
 SCAN_FULL_GAME = False        # Paused: Full-Game Spreads & Totals
-SCAN_HALVES_QUARTERS = True   # Live: 1st Half & 1st Quarter Spreads & Totals (90m Window)
+SCAN_HALVES_QUARTERS = True   # Live: 1st Half & 1st Quarter Spreads & Totals
 SCAN_PLAYER_PROPS = False     # Paused: Full-Game Single Player Props
 SCAN_PRA_AND_3PM = False      # Only applies when SCAN_PLAYER_PROPS = True
 SCAN_Q1_PLAYER_PROPS = True   # Live: Green-Only 1Q Starter Props (7/10, 4/5, 60% Szn, -135)
-SCAN_LAB_Q1_PROPS = True      # Testing Lab: 1Q PTS/REB/AST (7/10, no 4/5, 70% Szn, all dots, -140)
+SCAN_LAB_Q1_PROPS = True      # Testing Lab: 1Q PTS/REB/AST (7/10, no 4/5, 65% Szn, all dots, -140)
 
 # Live Season Gate, Trade Cooldown, Starter Warning & Star-Rest Controls
 SEASON_START_DATE = "2026-10-20"
 MIN_SEASON_HIT_RATE = 0.60             # Live: >= 60% season hit rate
 TRADE_COOLDOWN_GAMES = 5               # Blocks ALL 1Q props for a team for 5 games after trading for a starter
 NORMAL_STARTER_TEAM_L10_MIN_PCT = 0.50 # Warn if player hasn't started > 50% (6+/10) of team's L10 games
-MANUAL_TRADED_STARTERS = {}            # Optional breaking-trade override: {"Chicago Bulls": "2026-12-23"}
+MANUAL_TRADED_STARTERS = {}            # Optional breaking-trade override: {"Chicago Bulls": "2026-12-26"}
 
 STAR_REST_MIN_PTS = 18.0
 STAR_REST_MIN_PRA = 28.0
 
-# Testing Lab 1Q Prop Rules (V17.7)
+# Testing Lab 1Q Prop Rules (V17.8)
 LAB_MIN_Q1_L10_HITS = 7        # >= 7/10 L10 hit rate (4/5 gate removed)
-LAB_MIN_SEASON_HIT_RATE = 0.70 # >= 70% season hit rate
+LAB_MIN_SEASON_HIT_RATE = 0.65 # V17.8: Lowered from 70% to 65% season hit rate
 LAB_MAX_Q1_PROP_JUICE = -140   # -140 or better (all matchup colors allowed)
 
 # Builder Parlay Configuration (Unchanged on Live Channel)
@@ -81,8 +81,9 @@ BUILDER_MARKETS_LIST = (
 BUILDER_SWEEP_RETRY_SECONDS = 3600
 BUILDER_PRE_FIRST_TIP_MINUTES = 240
 
-# Pre-Tip Window & Matinee Scheduling Controls
-PRE_TIP_SCAN_WINDOW_MINUTES = 90
+# Pre-Tip Window & Matinee Scheduling Controls (V17.8: Eliminates ESPN vs Odds API Scanned 0g skips)
+ESPN_PRE_TIP_TRIGGER_MINUTES = 95  # Free ESPN wake-up check inside 95m of listed tip
+PRE_TIP_SCAN_WINDOW_MINUTES = 105  # Odds API accepts up to 105m to absorb ~10m actual-tip offsets
 MATINEE_CUTOFF_HOUR_CT = 17.5
 MATINEE_STOP_HOUR_CT = 16.08
 
@@ -343,17 +344,17 @@ def has_early_games_today():
             early_labels.append(f"{g['short_name']} ({t_str})")
     return bool(early_labels), early_labels
 
-def has_game_in_pre_tip_window(buffer_minutes=15):
+def has_game_in_pre_tip_window():
+    """Wakes up inside ESPN_PRE_TIP_TRIGGER_MINUTES (95m) so Odds API (105m window) never returns Scanned 0g."""
     games = fetch_today_espn_schedule_ct()
     if games is None:
         return True
     now_utc = datetime.now(timezone.utc)
-    max_window = PRE_TIP_SCAN_WINDOW_MINUTES + buffer_minutes
     for g in games:
         if g["state"] != "pre":
             continue
         mins_until_tip = (g["dt_utc"] - now_utc).total_seconds() / 60.0
-        if 0 < mins_until_tip <= max_window:
+        if 0 < mins_until_tip <= ESPN_PRE_TIP_TRIGGER_MINUTES:
             return True
     return False
 
@@ -766,7 +767,7 @@ def sync_live_nba_data():
             cached["traded_starter_cooldown"]
         )
 
-    print("🔄 Syncing V17.7 NBA Engine: Full-Season 1Q/FG Logs, Team L10 Starts, Trade Cooldown, Pace & DvP...")
+    print("🔄 Syncing V17.8 NBA Engine: Full-Season 1Q/FG Logs, Team L10 Starts, Trade Cooldown, Pace & DvP...")
 
     espn_season_stats = fetch_espn_season_averages()
     for norm_p, s_data in espn_season_stats.items():
@@ -792,7 +793,11 @@ def sync_live_nba_data():
         p_data.setdefault("NAME", norm_p.title())
         p_data.setdefault("3PM", round(p_data["PTS"] * 0.09, 2))
         p_data.setdefault("PRA", round(p_data["PTS"] + p_data["REB"] + p_data["AST"], 2))
-        for k, d_val in [("SZN_MIN", 24.0), ("L5_MIN", 24.0), ("MEDIAN_L5_MIN", 24.0), ("RECENT_GAMES", 0), ("LAST_10D_GAMES", 0), ("IS_STARTER", False), ("TEAM_L10_STARTS", 0), ("TEAM_L10_GAMES", 0), ("NOT_NORMAL_STARTER", False)]:
+        for k, d_val in [
+            ("SZN_MIN", 24.0), ("L5_MIN", 24.0), ("MEDIAN_L5_MIN", 24.0),
+            ("RECENT_GAMES", 0), ("LAST_10D_GAMES", 0), ("IS_STARTER", False),
+            ("TEAM_L10_STARTS", 0), ("TEAM_L10_GAMES", 0), ("NOT_NORMAL_STARTER", False)
+        ]:
             p_data.setdefault(k, d_val)
         for k in ["PTS", "REB", "AST", "3PM", "PRA"]:
             p_data.setdefault(f"SZN_{k}", p_data[k])
@@ -1357,24 +1362,46 @@ def post_alert_to_discord(base_text, prefix="⏳ ", channel="live"):
     return msg_ids
 
 def patch_discord_messages(bet, new_content):
-    """Patches every Discord copy of a tracked bet (live or lab) with rate-limit pacing."""
+    """
+    Patches every Discord copy of a tracked bet (live or lab).
+    V17.8: If all target messages return permanent HTTP 404 (or belong to a removed webhook slot),
+    returns True so the bet still settles locally in JSON and never blocks Daily/Weekly Recaps.
+    """
     if not ALL_WEBHOOKS:
         return False
     target_msgs = bet.get("message_ids")
     if not target_msgs and bet.get("message_id"):
         target_msgs = {"primary": bet["message_id"]}
+    if not target_msgs:
+        return True
+
+    attempted = 0
+    not_found = 0
     any_patched = False
-    for slot, m_id in (target_msgs or {}).items():
+
+    for slot, m_id in target_msgs.items():
         webhook_url = ALL_WEBHOOKS.get(slot)
         if not webhook_url or not m_id:
             continue
+        attempted += 1
         res = _discord_request_with_retry("PATCH", f"{webhook_url}/messages/{m_id}", {"content": new_content})
         if res is not None and res.status_code == 200:
             any_patched = True
+        elif res is not None and res.status_code == 404:
+            not_found += 1
+            print(f"⚠️ Discord message not found ({slot}, HTTP 404) — settling {bet.get('bet_key')} locally so recaps aren't blocked.")
         elif res is not None:
             print(f"⚠️ Discord grade patch error ({slot}, HTTP {res.status_code})")
         time.sleep(0.25)
-    return any_patched
+
+    if any_patched:
+        return True
+    if attempted == 0:
+        print(f"⚠️ Webhook slot no longer configured — settling {bet.get('bet_key')} locally.")
+        return True
+    if not_found == attempted:
+        return True
+    return False
 
 def render_builder_text(bet):
     b_num = bet.get("builder_num", 1)
@@ -1438,7 +1465,9 @@ def scan_daily_builder_parlays():
         return
     central_tz = pytz.timezone("America/Chicago")
     now_utc = datetime.now(timezone.utc)
-    today_ct_str = now_utc.astimezone(central_tz).strftime("%Y-%m-%d")
+    now_ct = now_utc.astimezone(central_tz)
+    today_ct_str = now_ct.strftime("%Y-%m-%d")
+    now_str = now_ct.strftime("%-I:%M %p CST")
 
     tracked_bets = load_json(TRACKER_FILE, [])
     existing_builders_today = [
@@ -1462,7 +1491,7 @@ def scan_daily_builder_parlays():
 
     res = requests.get("https://api.the-odds-api.com/v4/sports/basketball_nba/events", params={"apiKey": THE_ODDS_API_KEY}, timeout=10)
     if res.status_code != 200:
-        print(f"⚠️ Builder Events API Error ({res.status_code}): {res.text[:150]}")
+        print(f"⚠️ [{now_str}] Builder Events API Error ({res.status_code}): {res.text[:150]}")
         return
 
     today_events = []
@@ -1614,7 +1643,18 @@ def scan_daily_builder_parlays():
     if builders_posted_now > 0:
         save_json(TRACKER_FILE, tracked_bets)
     book_counts = ", ".join(f"{BOOK_LABELS.get(bk, bk)}:{len(best_legs_by_book[bk])}" for bk in BUILDER_BOOK_PRIORITY)
-    print(f"🧩 V17.7 Builder Sweep ({today_ct_str}): Swept {games_swept}g | Legs [{book_counts}] | Posted {builders_posted_now} ({len(existing_builders_today)+builders_posted_now}/{MAX_BUILDERS_PER_DAY}) | Credits: {last_credits_rem}")
+    print(f"🧩 [{now_str}] V17.8 Builder Sweep ({today_ct_str}): Swept {games_swept}g | Legs [{book_counts}] | Posted {builders_posted_now} ({len(existing_builders_today)+builders_posted_now}/{MAX_BUILDERS_PER_DAY}) | Credits: {last_credits_rem}")
+
+def _empty_q1_audit():
+    return {
+        k: {"raw": 0, "no_start": 0, "trade_cool": 0, "low_logs": 0, "lt_l10": 0, "lt_l5": 0, "lt_szn": 0, "juice": 0, "matchup": 0, "cons_inj": 0, "posted": 0}
+        for k in ["PTS", "REB", "AST"]
+    }
+
+def _merge_q1_audit(dst, src):
+    for stat_k in ["PTS", "REB", "AST"]:
+        for field, val in src[stat_k].items():
+            dst[stat_k][field] += val
 
 def _eval_q1_board_for_channel(
     channel_name, q1_board, all_ev_books, player_db, prop_excluded, confirmed_out, questionable_gtd,
@@ -1624,10 +1664,7 @@ def _eval_q1_board_for_channel(
 ):
     """Evaluates 1Q starter props for either 'live' or 'lab' using the exact same odds board (0 extra credits)."""
     q1_stat_map = {"player_points_q1": "PTS", "player_rebounds_q1": "REB", "player_assists_q1": "AST"}
-    filter_stats = {
-        k: {"raw": 0, "no_start": 0, "trade_cool": 0, "low_logs": 0, "lt_l10": 0, "lt_l5": 0, "lt_szn": 0, "juice": 0, "matchup": 0, "cons_inj": 0, "posted": 0}
-        for k in ["PTS", "REB", "AST"]
-    }
+    filter_stats = _empty_q1_audit()
     player_candidates = {}
     is_lab = (channel_name == "lab")
 
@@ -1775,11 +1812,15 @@ def scan_all_fanduel_markets():
     # 1. Full-Slate Builder Sweep (Live channel only, unchanged)
     scan_daily_builder_parlays()
 
-    # 2. Free ESPN check for 1Q Props & 1Q/1H Totals (strictly inside 90-min pre-tip window)
+    central_tz = pytz.timezone("America/Chicago")
+    now_utc = datetime.now(timezone.utc)
+    now_ct = now_utc.astimezone(central_tz)
+    now_str = now_ct.strftime("%-I:%M %p CST")
+    today_ct_str = now_ct.strftime("%Y-%m-%d")
+
+    # 2. Free ESPN check for 1Q Props & 1Q/1H Totals (wakes inside 95m; Odds API scans up to 105m)
     if not has_game_in_pre_tip_window():
-        central_tz = pytz.timezone("America/Chicago")
-        now_str = datetime.now(timezone.utc).astimezone(central_tz).strftime("%-I:%M %p CST")
-        print(f"⏸️ [{now_str}] No games within {PRE_TIP_SCAN_WINDOW_MINUTES}-min pre-tip window — skipping 1Q/1H Odds API call (0 credits used).")
+        print(f"⏸️ [{now_str}] No games within {ESPN_PRE_TIP_TRIGGER_MINUTES}-min pre-tip trigger — skipping 1Q/1H Odds API call (0 credits used).")
         return
 
     tracked_bets = load_json(TRACKER_FILE, [])
@@ -1795,10 +1836,6 @@ def scan_all_fanduel_markets():
     avg_opp_reb = float(np.mean([v["opp_reb"] for v in stats_db.values()]))
     avg_opp_ast = float(np.mean([v["opp_ast"] for v in stats_db.values()]))
 
-    central_tz = pytz.timezone("America/Chicago")
-    now_utc = datetime.now(timezone.utc)
-    today_ct_str = now_utc.astimezone(central_tz).strftime("%Y-%m-%d")
-
     posted_live_players_today, posted_lab_players_today = set(), set()
     for b in tracked_bets:
         if not b.get("bet_key", "").startswith(today_ct_str):
@@ -1813,13 +1850,17 @@ def scan_all_fanduel_markets():
     res = requests.get("https://api.the-odds-api.com/v4/sports/basketball_nba/events", params={"apiKey": THE_ODDS_API_KEY}, timeout=10)
     last_credits_rem = res.headers.get("x-requests-remaining")
     if res.status_code != 200:
-        print(f"⚠️ Odds API Error ({res.status_code}): {res.text[:200]}")
+        print(f"⚠️ [{now_str}] Odds API Error ({res.status_code}): {res.text[:200]}")
         return
 
     events = res.json()
     deep_scans_done = 0
     games_in_window = 0
     live_posted_tot, lab_posted_tot = 0, 0
+    q1_offers_by_book = {"PTS": {}, "REB": {}, "AST": {}}
+    live_audit_tot = _empty_q1_audit()
+    lab_audit_tot = _empty_q1_audit()
+    q1_stat_map = {"player_points_q1": "PTS", "player_rebounds_q1": "REB", "player_assists_q1": "AST"}
 
     for g in events:
         dt_utc = datetime.fromisoformat(g["commence_time"].replace("Z", "+00:00"))
@@ -1891,7 +1932,6 @@ def scan_all_fanduel_markets():
             reg_h1_tot = PERIOD_TOTAL_SHRINKAGE * (h1_h_pts + h1_a_pts) + (1.0 - PERIOD_TOTAL_SHRINKAGE) * (avg_h1_off * 2.0)
 
             # --- B1. BUILD SHARED 1Q BOARD ONCE FOR BOTH LIVE & TESTING LAB ---
-            q1_stat_keys = {"player_points_q1", "player_rebounds_q1", "player_assists_q1"}
             q1_board = {}
             for b in all_ev_books:
                 b_key = b.get("key", "")
@@ -1899,8 +1939,9 @@ def scan_all_fanduel_markets():
                     continue
                 for m in b.get("markets", []):
                     m_key = m.get("key", "")
-                    if m_key not in q1_stat_keys:
+                    if m_key not in q1_stat_map:
                         continue
+                    stat_code = q1_stat_map[m_key]
                     for o in m.get("outcomes", []):
                         p_name, side_name = o.get("description", ""), o.get("name", "")
                         if not p_name or side_name not in ["Over", "Under"] or "point" not in o:
@@ -1908,10 +1949,11 @@ def scan_all_fanduel_markets():
                         norm_p = normalize_name(p_name)
                         entry = q1_board.setdefault((m_key, norm_p), {"name": p_name, "offers": {}})
                         entry["offers"].setdefault((b_key, float(o["point"])), {})[side_name] = int(o["price"])
+                        q1_offers_by_book[stat_code][b_key] = q1_offers_by_book[stat_code].get(b_key, 0) + 1
 
             # Evaluate LIVE 1Q Props (Green-only, 7/10 + 4/5, 60% Szn, -135 cap)
             if SCAN_Q1_PLAYER_PROPS and LIVE_WEBHOOKS:
-                live_new, _ = _eval_q1_board_for_channel(
+                live_new, live_stats = _eval_q1_board_for_channel(
                     "live", q1_board, all_ev_books, player_db, prop_excluded, confirmed_out, questionable_gtd,
                     traded_starter_cooldown, posted_live_players_today, already_posted, today_ct_str, match_key,
                     home, away, h_ab, a_ab, h_ranks, a_ranks, pos_ranks, time_short, rest_line,
@@ -1919,10 +1961,11 @@ def scan_all_fanduel_markets():
                 )
                 tracked_bets.extend(live_new)
                 live_posted_tot += len(live_new)
+                _merge_q1_audit(live_audit_tot, live_stats)
 
-            # Evaluate TESTING LAB 1Q Props (7/10, NO 4/5, 70% Szn, ALL matchup dots, -140 cap)
+            # Evaluate TESTING LAB 1Q Props (7/10, NO 4/5, 65% Szn, ALL matchup dots, -140 cap)
             if SCAN_LAB_Q1_PROPS and LAB_WEBHOOKS:
-                lab_new, _ = _eval_q1_board_for_channel(
+                lab_new, lab_stats = _eval_q1_board_for_channel(
                     "lab", q1_board, all_ev_books, player_db, prop_excluded, confirmed_out, questionable_gtd,
                     traded_starter_cooldown, posted_lab_players_today, already_posted, today_ct_str, match_key,
                     home, away, h_ab, a_ab, h_ranks, a_ranks, pos_ranks, time_short, rest_line,
@@ -1930,6 +1973,7 @@ def scan_all_fanduel_markets():
                 )
                 tracked_bets.extend(lab_new)
                 lab_posted_tot += len(lab_new)
+                _merge_q1_audit(lab_audit_tot, lab_stats)
 
             # --- B2. LIVE 1H/1Q TOTALS & SPREADS ---
             if SCAN_HALVES_QUARTERS and LIVE_WEBHOOKS:
@@ -2032,10 +2076,33 @@ def scan_all_fanduel_markets():
                 already_posted.add(best_payload["bet_key"])
 
     print(
-        f"📊 V17.7 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
+        f"📊 [{now_str}] V17.8 Pre-Tip ({PRE_TIP_SCAN_WINDOW_MINUTES}m) Sync for {today_ct_str}: "
         f"Scanned {games_in_window}g | Live 1Q Posted: {live_posted_tot} | Lab 1Q Posted: {lab_posted_tot} | "
         f"Webhooks: Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)} | Credits: {last_credits_rem}"
     )
+    if games_in_window > 0:
+        if SCAN_Q1_PLAYER_PROPS and LIVE_WEBHOOKS:
+            live_parts = []
+            for sk in ["PTS", "REB", "AST"]:
+                st = live_audit_tot[sk]
+                live_parts.append(
+                    f"{sk}:{st['raw']}->{st['posted']} "
+                    f"(<7/10:{st['lt_l10']}, <4/5:{st['lt_l5']}, <60%Szn:{st['lt_szn']}, J:{st['juice']}, NonGrn:{st['matchup']})"
+                )
+            print(f"🎯 LIVE 1Q Audit — {' | '.join(live_parts)}")
+        if SCAN_LAB_Q1_PROPS and LAB_WEBHOOKS:
+            lab_szn_pct = int(round(LAB_MIN_SEASON_HIT_RATE * 100))
+            for sk in ["PTS", "REB", "AST"]:
+                books_str = ", ".join(f"{BOOK_LABELS.get(bk, bk)}:{cnt}" for bk, cnt in sorted(q1_offers_by_book[sk].items())) or "None"
+                st = lab_audit_tot[sk]
+                print(
+                    f"🧪 LAB 1Q {sk} Audit — Books: [{books_str}] | "
+                    f"Players:{st['raw']} -> Posted:{st['posted']} "
+                    f"(NoStart:{st['no_start']}, TradeCool:{st['trade_cool']}, LowLogs:{st['low_logs']}, "
+                    f"<7/10:{st['lt_l10']}, <{lab_szn_pct}%Szn:{st['lt_szn']}, "
+                    f"Juice<{LAB_MAX_Q1_PROP_JUICE}:{st['juice']}, Cons/Inj:{st['cons_inj']})"
+                )
+
     save_json(TRACKER_FILE, tracked_bets)
 
 def _calc_subset_stats(bets):
@@ -2063,7 +2130,6 @@ def _fmt_wl_net(w, l, net=None, show_pct=True):
     return out
 
 def _format_lab_breakdowns(lab_bets):
-    """Builds detailed stat, side, matchup-color, and tag breakdowns for Testing Lab recaps."""
     lines = []
     stat_parts = []
     for sk in ["PTS", "REB", "AST"]:
@@ -2214,7 +2280,26 @@ def post_weekly_recaps_if_complete(tracked_bets):
                     lines.append(f"  ↳ By Side: {' • '.join(sd_p)}")
             if per_team:
                 pw, pl, _, p_net = _calc_subset_stats(per_team)
-                lines.append(f"**⚡ 1Q/1H Team:** {_fmt_wl_net(pw, pl, p_net)}")
+                ow, ol, _, _ = _calc_subset_stats([b for b in per_team if b.get("pick_dir") == "Over"])
+                uw, ul, _, _ = _calc_subset_stats([b for b in per_team if b.get("pick_dir") == "Under"])
+                split_note = f"  *(Overs: {ow}–{ol} | Unders: {uw}–{ul})*" if (ow + ol + uw + ul) > 0 else ""
+                lines.append(f"**⚡ 1Q/1H Team:** {_fmt_wl_net(pw, pl, p_net)}{split_note}")
+
+            tag_parts = []
+            bb_qw, bb_ql, _, bb_qnet = _calc_subset_stats([b for b in q1_props if b.get("missed_last")])
+            if (bb_qw + bb_ql) > 0:
+                tag_parts.append(f"🔄 Bounce-Back 1Q: {_fmt_wl_net(bb_qw, bb_ql, bb_qnet, show_pct=False)}")
+            bb_legs = [lg for b in builders for lg in b.get("legs", []) if lg.get("missed_last")]
+            bb_lw = sum(1 for lg in bb_legs if lg.get("status") == "WIN")
+            bb_ll = sum(1 for lg in bb_legs if lg.get("status") == "LOSS")
+            if (bb_lw + bb_ll) > 0:
+                tag_parts.append(f"🔄 Builder Legs: **{bb_lw}–{bb_ll}**")
+            ns_w, ns_l, _, ns_net = _calc_subset_stats([b for b in q1_props if b.get("not_normal_starter")])
+            if (ns_w + ns_l) > 0:
+                tag_parts.append(f"⚠️ Not Reg. Starter 1Q: {_fmt_wl_net(ns_w, ns_l, ns_net, show_pct=False)}")
+            if tag_parts:
+                lines.append(f"**🔍 Tag Splits:** {' • '.join(tag_parts)}")
+
             lines.append(DIVIDER)
             if post_alert_to_discord("\n".join(lines), prefix="", channel="live"):
                 recaps_posted.add(live_wk_key)
@@ -2397,12 +2482,12 @@ def check_scores_and_grade_all_markets():
 
 if __name__ == "__main__":
     if "--weekly-recap" in sys.argv:
-        print(f"📅 Running V17.7 Weekly Recap Check (Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)})...")
+        print(f"📅 Running V17.8 Weekly Recap Check (Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)})...")
         post_weekly_recaps_if_complete(load_json(TRACKER_FILE, []))
         sys.exit(0)
 
     if "--grade-only" in sys.argv:
-        print(f"🏁 Running V17.7 Grading & Recap Check (Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)})...")
+        print(f"🏁 Running V17.8 Grading & Recap Check (Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)})...")
         check_scores_and_grade_all_markets()
         sys.exit(0)
 
@@ -2412,9 +2497,9 @@ if __name__ == "__main__":
         if not has_early:
             print("☀️ No matinee games tipping at/before 5:30 PM CST today — exiting cleanly (0 credits used).")
             sys.exit(0)
-        print(f"🌅 MATINEE SHIFT ACTIVE (V17.7: Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)})! Early games: {', '.join(early_list)}")
+        print(f"🌅 MATINEE SHIFT ACTIVE (V17.8: Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)})! Early games: {', '.join(early_list)}")
     else:
-        print(f"🤖 LIVE NBA EV BOT (V17.7: LIVE V17.6 + 70%-SZN 1Q TESTING LAB | Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)}) IS LIVE!")
+        print(f"🤖 LIVE NBA EV BOT (V17.8: LIVE V17.6 + 65%-SZN 1Q TESTING LAB | Live={len(LIVE_WEBHOOKS)}, Lab={len(LAB_WEBHOOKS)}) IS LIVE!")
 
     central_tz = pytz.timezone("America/Chicago")
     start_ts, last_scan = time.time(), 0

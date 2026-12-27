@@ -8892,8 +8892,8 @@
         "emp_pos_rk": 30,
         "matchup_strength": 30,
         "cushion_ratio": 0.933,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 4.0
       },
       {
         "player": "Cameron Boozer",
@@ -8926,16 +8926,17 @@
         "emp_pos_rk": 29,
         "matchup_strength": 29,
         "cushion_ratio": 0.455,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 6.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(+132 \u2022 FD)`\n\u25ab\ufe0f **Aaron Nesmith \u2014 Over 1.5 3PM** `(-230)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 17/27 (63%)** *(Avg: 2.9)*  \u2022  \ud83d\udfe2 vs UTA Def: **#30** *(G: #30)*  \u2022  \ud83c\udfc0 IND@UTA *(4:10pm)*\n\u25ab\ufe0f **Cameron Boozer \u2014 Over 5.5 REB** `(-162)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 17/18 (94%)** *(Avg: 8.0)*  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 5)*  \u2022  \ud83d\udfe2 vs LAC Def: **#29** *(F: #29)*  \u2022  \ud83c\udfc0 MEM@LAC *(9:40pm)*  \u2022  \u26a0\ufe0f **Not Reg. Starter** *(0/10 MEM L10)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(+132 \u2022 FD)`\n\u2705 **Aaron Nesmith \u2014 Over 1.5 3PM** `(-230)` *(Act: 4)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 17/27 (63%)** *(Avg: 2.9)*  \u2022  \ud83d\udfe2 vs UTA Def: **#30** *(G: #30)*  \u2022  \ud83c\udfc0 IND@UTA *(4:10pm)*\n\u2705 **Cameron Boozer \u2014 Over 5.5 REB** `(-162)` *(Act: 6)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 17/18 (94%)** *(Avg: 8.0)*  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 5)*  \u2022  \ud83d\udfe2 vs LAC Def: **#29** *(F: #29)*  \u2022  \ud83c\udfc0 MEM@LAC *(9:40pm)*  \u2022  \u26a0\ufe0f **Not Reg. Starter** *(0/10 MEM L10)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1586427634584391719",
     "message_ids": {
       "primary": "1586427634584391719"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-26_New Orleans Pelicans_vs_Brooklyn Nets_zion williamson_Q1_PTS_LAB",
@@ -8961,11 +8962,12 @@
     "dot": "\ud83d\udfe1",
     "book": "fanduel",
     "base_text": "\ud83e\uddea **[LAB]** **Zion Williamson \u2014 1Q Under 5.5 PTS** `(-125)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 5/5 \u2022 Szn: 20/28 (71%)**  \u2022  \ud83d\udcca 1Q Avg: **4.1**\n\ud83d\udfe1 vs BKN Def: **#9** *(F: #19)*  \u2022  \ud83c\udfc0 NOP@BKN *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1586495743458410496",
     "message_ids": {
       "lab": "1586495743458410496"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-26_New Orleans Pelicans_vs_Brooklyn Nets_mikel brown_Q1_REB_LAB",
@@ -8991,11 +8993,12 @@
     "dot": "\ud83d\udd34",
     "book": "hardrockbet",
     "base_text": "\ud83e\uddea **[LAB]** **Mikel Brown Jr. \u2014 1Q Under 0.5 REB** `(-115 \u2022 HR)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 5/5 \u2022 Szn: 19/25 (76%)**  \u2022  \ud83d\udcca 1Q Avg: **0.5**\n\ud83d\udd34 vs NOP Def: **#30** *(G: #21)*  \u2022  \ud83c\udfc0 NOP@BKN *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1586495746805342319",
     "message_ids": {
       "lab": "1586495746805342319"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-26_New Orleans Pelicans_vs_Brooklyn Nets_totals_h1",
@@ -9008,10 +9011,91 @@
     "juice": -115,
     "units": 1.0,
     "base_text": "**NOP @ BKN \u2014 1H Under 115.5** `(-115)`\n\ud83d\udd25 **+10.4% EV**  \u2022  \ud83d\udcca Proj: **110.3** *(Mkt: 114.0)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 5:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1586495748835381341",
     "message_ids": {
       "primary": "1586495748835381341"
-    }
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-26_Detroit Pistons_vs_Chicago Bulls_duncan robinson_Q1_AST_LAB",
+    "channel": "lab",
+    "away": "Detroit Pistons",
+    "home": "Chicago Bulls",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Duncan Robinson",
+    "player_team": "Detroit Pistons",
+    "stat": "AST",
+    "line": 0.5,
+    "pick_dir": "Under",
+    "l5_hits": 3,
+    "szn_hits": 15,
+    "szn_n": 23,
+    "missed_last": true,
+    "last_val": 2.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 10,
+    "team_l10_games": 10,
+    "juice": -115,
+    "units": 1.0,
+    "dot": "\ud83d\udd34",
+    "book": "hardrockbet",
+    "base_text": "\ud83e\uddea **[LAB]** **Duncan Robinson \u2014 1Q Under 0.5 AST** `(-115 \u2022 HR)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 3/5 \u2022 Szn: 15/23 (65%)**  \u2022  \ud83d\udcca 1Q Avg: **0.6**  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 2)*\n\ud83d\udd34 vs CHI Def: **#25** *(F: #26)*  \u2022  \ud83c\udfc0 DET@CHI *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1586541053035679918",
+    "message_ids": {
+      "lab": "1586541053035679918"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-26_Memphis Grizzlies_vs_Los Angeles Clippers_totals_h1",
+    "channel": "live",
+    "away": "Memphis Grizzlies",
+    "home": "Los Angeles Clippers",
+    "market": "TOTALS_H1",
+    "line": 114.5,
+    "pick_dir": "Under",
+    "juice": -115,
+    "units": 1.0,
+    "base_text": "**MEM @ LAC \u2014 1H Under 114.5** `(-115)`\n\ud83d\udd25 **+8.9% EV**  \u2022  \ud83d\udcca Proj: **109.9** *(Mkt: 113.6)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 9:40pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1586578866774736928",
+    "message_ids": {
+      "primary": "1586578866774736928"
+    },
+    "result": "LOSS"
+  },
+  {
+    "bet_key": "2026-12-26_Memphis Grizzlies_vs_Los Angeles Clippers_cedric coward_Q1_PTS_LAB",
+    "channel": "lab",
+    "away": "Memphis Grizzlies",
+    "home": "Los Angeles Clippers",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Cedric Coward",
+    "player_team": "Memphis Grizzlies",
+    "stat": "PTS",
+    "line": 5.5,
+    "pick_dir": "Under",
+    "l5_hits": 4,
+    "szn_hits": 21,
+    "szn_n": 31,
+    "missed_last": true,
+    "last_val": 8.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 10,
+    "team_l10_games": 10,
+    "juice": -140,
+    "units": 1.0,
+    "dot": "\ud83d\udd34",
+    "book": "hardrockbet",
+    "base_text": "\ud83e\uddea **[LAB]** **Cedric Coward \u2014 1Q Under 5.5 PTS** `(-140 \u2022 HR)`\n\ud83c\udfaf **L10: 8/10 (80%) \u2022 L5: 4/5 \u2022 Szn: 21/31 (68%)**  \u2022  \ud83d\udcca 1Q Avg: **4.4**  \u2022  \ud83d\udd04 **Bounce-Back** *(Last: 8)*\n\ud83d\udd34 vs LAC Def: **#22** *(F: #26)*  \u2022  \ud83c\udfc0 MEM@LAC *(9:40pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1586586438839959736",
+    "message_ids": {
+      "lab": "1586586438839959736"
+    },
+    "result": "LOSS"
   }
 ]

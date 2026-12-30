@@ -9624,16 +9624,17 @@
         "emp_pos_rk": 23,
         "matchup_strength": 21,
         "cushion_ratio": 0.423,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 30.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (3 Legs)** `(+156 \u2022 FD)`\n\u2705 **Jared McCain \u2014 Over 14.5 PTS** `(-280)` *(Act: 16)*\n   \ud83c\udfaf **10/10 \u2022 Szn: 20/32 (62%)** *(Avg: 21.9)*  \u2022  \ud83d\udfe2 vs MIL Def: **#30** *(G: #19)*  \u2022  \ud83c\udfc0 MIL@OKC *(7:10pm)*\n\u2705 **Aaron Nesmith \u2014 Over 1.5 3PM** `(-250)` *(Act: 2)*\n   \ud83c\udfaf **10/10 \u2022 Szn: 18/28 (64%)** *(Avg: 3.2)*  \u2022  \ud83d\udfe2 vs LAC Def: **#25** *(G: #17)*  \u2022  \ud83c\udfc0 LAC@IND *(6:10pm)*\n\u25ab\ufe0f **Alperen Sengun \u2014 Over 17.5 PTS** `(-290)`\n   \ud83c\udfaf **9/10 \u2022 Szn: 22/28 (79%)** *(Avg: 24.9)*  \u2022  \ud83d\udfe2 vs LAL Def: **#19** *(C: #23)*  \u2022  \ud83c\udfc0 HOU@LAL *(9:40pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (3 Legs)** `(+156 \u2022 FD)`\n\u2705 **Jared McCain \u2014 Over 14.5 PTS** `(-280)` *(Act: 16)*\n   \ud83c\udfaf **10/10 \u2022 Szn: 20/32 (62%)** *(Avg: 21.9)*  \u2022  \ud83d\udfe2 vs MIL Def: **#30** *(G: #19)*  \u2022  \ud83c\udfc0 MIL@OKC *(7:10pm)*\n\u2705 **Aaron Nesmith \u2014 Over 1.5 3PM** `(-250)` *(Act: 2)*\n   \ud83c\udfaf **10/10 \u2022 Szn: 18/28 (64%)** *(Avg: 3.2)*  \u2022  \ud83d\udfe2 vs LAC Def: **#25** *(G: #17)*  \u2022  \ud83c\udfc0 LAC@IND *(6:10pm)*\n\u2705 **Alperen Sengun \u2014 Over 17.5 PTS** `(-290)` *(Act: 30)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 22/28 (79%)** *(Avg: 24.9)*  \u2022  \ud83d\udfe2 vs LAL Def: **#19** *(C: #23)*  \u2022  \ud83c\udfc0 HOU@LAL *(9:40pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1587614516685046013",
     "message_ids": {
       "primary": "1587614516685046013"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-29_Chicago Bulls_vs_Atlanta Hawks_kingston flemings_Q1_REB",

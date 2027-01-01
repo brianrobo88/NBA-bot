@@ -10233,8 +10233,8 @@
         "emp_pos_rk": 18,
         "matchup_strength": 22,
         "cushion_ratio": 0.476,
-        "status": "PENDING",
-        "actual": null
+        "status": "WIN",
+        "actual": 24.0
       },
       {
         "player": "Onyeka Okongwu",
@@ -10271,12 +10271,13 @@
         "actual": 1.0
       }
     ],
-    "status": "PENDING",
-    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(+101 \u2022 FD)`\n\u25ab\ufe0f **Jared McCain \u2014 Over 14.5 PTS** `(-260)`\n   \ud83c\udfaf **10/10 \u2022 Szn: 21/33 (64%)** *(Avg: 21.4)*  \u2022  \ud83d\udfe2 vs MIA Def: **#27** *(G: #18)*  \u2022  \ud83c\udfc0 MIA@OKC *(7:10pm)*\n\u274c **Onyeka Okongwu \u2014 Over 1.5 3PM** `(-220)` *(Act: 1)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 21/32 (66%)** *(Avg: 3.1)*  \u2022  \ud83d\udfe2 vs MIL Def: **#29** *(F: #26)*  \u2022  \ud83c\udfc0 MIL@ATL *(2:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "base_text": "**\ud83e\udde9 NBA BUILDER #1 \u2014 Cross-Game (2 Legs)** `(+101 \u2022 FD)`\n\u2705 **Jared McCain \u2014 Over 14.5 PTS** `(-260)` *(Act: 24)*\n   \ud83c\udfaf **10/10 \u2022 Szn: 21/33 (64%)** *(Avg: 21.4)*  \u2022  \ud83d\udfe2 vs MIA Def: **#27** *(G: #18)*  \u2022  \ud83c\udfc0 MIA@OKC *(7:10pm)*\n\u274c **Onyeka Okongwu \u2014 Over 1.5 3PM** `(-220)` *(Act: 1)*\n   \ud83c\udfaf **9/10 \u2022 Szn: 21/32 (66%)** *(Avg: 3.1)*  \u2022  \ud83d\udfe2 vs MIL Def: **#29** *(F: #26)*  \u2022  \ud83c\udfc0 MIL@ATL *(2:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
     "message_id": "1588248384022778031",
     "message_ids": {
       "primary": "1588248384022778031"
-    }
+    },
+    "result": "LOSS"
   },
   {
     "bet_key": "2026-12-31_San Antonio Spurs_vs_Charlotte Hornets_victor wembanyama_Q1_AST",
@@ -10519,11 +10520,12 @@
     "dot": "\ud83d\udfe1",
     "book": "hardrockbet",
     "base_text": "\ud83e\uddea **[LAB]** **Mikel Brown Jr. \u2014 1Q Under 0.5 REB** `(-130 \u2022 HR)`\n\ud83c\udfaf **L10: 9/10 (90%) \u2022 L5: 5/5 \u2022 Szn: 22/28 (79%)**  \u2022  \ud83d\udcca 1Q Avg: **0.1**\n\ud83d\udfe1 vs SAC Def: **#25** *(G: #13)*  \u2022  \ud83c\udfc0 BKN@SAC *(5:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1588308920181719162",
     "message_ids": {
       "lab": "1588308920181719162"
-    }
+    },
+    "result": "WIN"
   },
   {
     "bet_key": "2026-12-31_Brooklyn Nets_vs_Sacramento Kings_totals_q1",
@@ -10536,10 +10538,122 @@
     "juice": -104,
     "units": 1.0,
     "base_text": "**BKN @ SAC \u2014 1Q Under 57.5** `(-104)`\n\ud83d\udd25 **+8.9% EV**  \u2022  \ud83d\udcca Proj: **54.6** *(Mkt: 57.6)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 5:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
-    "status": "PENDING",
+    "status": "GRADED",
     "message_id": "1588308922761216123",
     "message_ids": {
       "primary": "1588308922761216123"
-    }
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-31_Los Angeles Lakers_vs_New Orleans Pelicans_luka doncic_Q1_PTS",
+    "channel": "live",
+    "away": "Los Angeles Lakers",
+    "home": "New Orleans Pelicans",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Luka Doncic",
+    "player_team": "Los Angeles Lakers",
+    "stat": "PTS",
+    "line": 12.5,
+    "pick_dir": "Over",
+    "l5_hits": 4,
+    "szn_hits": 18,
+    "szn_n": 26,
+    "missed_last": false,
+    "last_val": 18.0,
+    "not_normal_starter": true,
+    "team_l10_starts": 5,
+    "team_l10_games": 10,
+    "juice": -125,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "hardrockbet",
+    "base_text": "**Luka Doncic \u2014 1Q Over 12.5 PTS** `(-125 \u2022 HR)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 4/5 \u2022 Szn: 18/26 (69%)**  \u2022  \ud83d\udcca 1Q Avg: **14.9**\n\ud83d\udfe2 vs NOP Def: **#24** *(G: #22)*  \u2022  \ud83c\udfc0 LAL@NOP *(7:10pm)*\n\u26a0\ufe0f **Not Regular Starter:** Started 5/10 of LAL's L10 games\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1588348021978964101",
+    "message_ids": {
+      "primary": "1588348021978964101"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-31_Los Angeles Lakers_vs_New Orleans Pelicans_luka doncic_Q1_PTS_LAB",
+    "channel": "lab",
+    "away": "Los Angeles Lakers",
+    "home": "New Orleans Pelicans",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Luka Doncic",
+    "player_team": "Los Angeles Lakers",
+    "stat": "PTS",
+    "line": 12.5,
+    "pick_dir": "Over",
+    "l5_hits": 4,
+    "szn_hits": 18,
+    "szn_n": 26,
+    "missed_last": false,
+    "last_val": 18.0,
+    "not_normal_starter": true,
+    "team_l10_starts": 5,
+    "team_l10_games": 10,
+    "juice": -125,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "hardrockbet",
+    "base_text": "\ud83e\uddea **[LAB]** **Luka Doncic \u2014 1Q Over 12.5 PTS** `(-125 \u2022 HR)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 4/5 \u2022 Szn: 18/26 (69%)**  \u2022  \ud83d\udcca 1Q Avg: **14.9**\n\ud83d\udfe2 vs NOP Def: **#24** *(G: #22)*  \u2022  \ud83c\udfc0 LAL@NOP *(7:10pm)*\n\u26a0\ufe0f **Not Regular Starter:** Started 5/10 of LAL's L10 games\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1588348026601209999",
+    "message_ids": {
+      "lab": "1588348026601209999"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-31_Los Angeles Lakers_vs_New Orleans Pelicans_jake laravia_Q1_PTS_LAB",
+    "channel": "lab",
+    "away": "Los Angeles Lakers",
+    "home": "New Orleans Pelicans",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Jake LaRavia",
+    "player_team": "Los Angeles Lakers",
+    "stat": "PTS",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "l5_hits": 3,
+    "szn_hits": 21,
+    "szn_n": 31,
+    "missed_last": false,
+    "last_val": 5.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 10,
+    "team_l10_games": 10,
+    "juice": -136,
+    "units": 1.0,
+    "dot": "\ud83d\udfe2",
+    "book": "fanduel",
+    "base_text": "\ud83e\uddea **[LAB]** **Jake LaRavia \u2014 1Q Over 1.5 PTS** `(-136)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 3/5 \u2022 Szn: 21/31 (68%)**  \u2022  \ud83d\udcca 1Q Avg: **2.5**\n\ud83d\udfe2 vs NOP Def: **#24** *(F: #22)*  \u2022  \ud83c\udfc0 LAL@NOP *(7:10pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1588348029138772270",
+    "message_ids": {
+      "lab": "1588348029138772270"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2026-12-31_Los Angeles Lakers_vs_New Orleans Pelicans_totals_h1",
+    "channel": "live",
+    "away": "Los Angeles Lakers",
+    "home": "New Orleans Pelicans",
+    "market": "TOTALS_H1",
+    "line": 116.5,
+    "pick_dir": "Under",
+    "juice": -110,
+    "units": 1.0,
+    "base_text": "**LAL @ NOP \u2014 1H Under 116.5** `(-110)`\n\ud83d\udd25 **+6.6% EV**  \u2022  \ud83d\udcca Proj: **113.1** *(Mkt: 116.9)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 7:10pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1588355602986303560",
+    "message_ids": {
+      "primary": "1588355602986303560"
+    },
+    "result": "LOSS"
   }
 ]

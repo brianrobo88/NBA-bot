@@ -10655,5 +10655,54 @@
       "primary": "1588355602986303560"
     },
     "result": "LOSS"
+  },
+  {
+    "bet_key": "2027-01-01_Los Angeles Clippers_vs_Toronto Raptors_totals_h1",
+    "channel": "live",
+    "away": "Los Angeles Clippers",
+    "home": "Toronto Raptors",
+    "market": "TOTALS_H1",
+    "line": 106.5,
+    "pick_dir": "Over",
+    "juice": -105,
+    "units": 1.0,
+    "base_text": "**LAC @ TOR \u2014 1H Over 106.5** `(-105)`\n\ud83d\udd25 **+8.3% EV**  \u2022  \ud83d\udcca Proj: **110.3** *(Mkt: 106.2)*\n\u26a1 Period Matchup Sync  \u2022  \ud83d\udd52 6:40pm\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1588695067122602176",
+    "message_ids": {
+      "primary": "1588695067122602176"
+    },
+    "result": "WIN"
+  },
+  {
+    "bet_key": "2027-01-01_Dallas Mavericks_vs_Houston Rockets_alperen sengun_Q1_AST_LAB",
+    "channel": "lab",
+    "away": "Dallas Mavericks",
+    "home": "Houston Rockets",
+    "market": "PLAYER_PROP_Q1",
+    "player": "Alperen Sengun",
+    "player_team": "Houston Rockets",
+    "stat": "AST",
+    "line": 1.5,
+    "pick_dir": "Over",
+    "l5_hits": 3,
+    "szn_hits": 20,
+    "szn_n": 30,
+    "missed_last": false,
+    "last_val": 3.0,
+    "not_normal_starter": false,
+    "team_l10_starts": 9,
+    "team_l10_games": 10,
+    "juice": -135,
+    "units": 1.0,
+    "dot": "\ud83d\udd34",
+    "book": "hardrockbet",
+    "base_text": "\ud83e\uddea **[LAB]** **Alperen Sengun \u2014 1Q Over 1.5 AST** `(-135 \u2022 HR)`\n\ud83c\udfaf **L10: 7/10 (70%) \u2022 L5: 3/5 \u2022 Szn: 20/30 (67%)**  \u2022  \ud83d\udcca 1Q Avg: **2.1**\n\ud83d\udd34 vs DAL Def: **#8** *(C: #5)*  \u2022  \ud83c\udfc0 DAL@HOU *(7:40pm)*\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+    "status": "GRADED",
+    "message_id": "1588710199793942572",
+    "message_ids": {
+      "lab": "1588710199793942572"
+    },
+    "result": "LOSS"
   }
 ]
